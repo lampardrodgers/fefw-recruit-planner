@@ -468,6 +468,22 @@
     .b-lv3 { background: #36739c; color: #fff; }
     .b-lv4 { background: #647482; color: #fff; }
     .b-lv5 { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); }
+    .b-board {
+      background: transparent;
+      border: 1.5px solid currentColor;
+      font-weight: 700;
+    }
+    .b-board.blv0 { color: #c9322c; background: rgba(201, 50, 44, 0.08); }
+    .b-board.blv1 { color: #c85f10; background: rgba(212, 107, 23, 0.08); }
+    .b-board.blv2 { color: #9c6e12; background: rgba(181, 132, 29, 0.1); }
+    .b-board.blv3 { color: #2b648a; background: rgba(54, 115, 156, 0.1); }
+    .b-board.blv4 { color: #566573; background: rgba(100, 116, 130, 0.1); }
+    .b-board.blv5 { color: var(--text-muted); border-color: var(--border-strong); background: var(--bg-subtle); }
+    [data-theme="dark"] .b-board.blv0 { color: #ff7b76; }
+    [data-theme="dark"] .b-board.blv1 { color: #ffa654; }
+    [data-theme="dark"] .b-board.blv2 { color: #f0c766; }
+    [data-theme="dark"] .b-board.blv3 { color: #74bef0; }
+    [data-theme="dark"] .b-board.blv4 { color: #a9b8c7; }
     .b-cost { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border-strong); }
     .b-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(185,43,39,0.25); }
     .b-ok { background: var(--ok-bg); color: var(--ok); }
@@ -1002,8 +1018,8 @@
           </div>
         </div>
         <div class="hero-actions">
-          <label class="sys-select-wrap" title="切换不同权威攻略站的强度评测体系，全站实时同步更新">
-            <span>🏆 强度体系</span>
+          <label class="sys-select-wrap" title="选择要与「加权总评」并排展示的单榜来源（自动记忆上次选择）">
+            <span>🏆 单榜对照</span>
             <select id="tierSystemSelect"></select>
           </label>
           <button class="btn btn-gold" id="btnApplyPreset" title="将本规划推荐的招募方案一键勾选预览">一键套用推荐方案</button>
@@ -1036,7 +1052,7 @@
         </summary>
         <div class="callout-body">
           <ul>
-            <li><strong>多体系权威强度榜（右上角可自由切换！）</strong>：已收录 <strong>安娜手帖综合总评（28源加权）</strong>、<strong>Game8 日版</strong>、<strong>GameWith</strong>、<strong>Altema</strong>、<strong>AppMedia</strong>、<strong>穹渊中文榜</strong>、<strong>Enel 欧美硬核榜</strong>、<strong>困难无加护榜</strong> 共 8 套评测体系；点开任意角色头像可横向查看全部 8 家评分！当前展示：<strong id="curSysBanner"></strong></li>
+            <li><strong>双轨权威强度评分（加权总评常驻 + 单榜自由切换并记忆）</strong>：实心徽章（如 <strong>综S·79</strong>）为 8 大榜单独立加权总评，<strong>永远显示</strong>；旁边描边徽章为你在右上角选中的<strong>单榜评分</strong>（含独立的<strong>安娜手帖榜</strong>、Game8、GameWith、Altema、AppMedia、穹渊、Enel、困难无加护，自动记忆上次选择）。当前单榜：<strong id="curSysBanner"></strong></li>
             <li><strong>剧情自动入队默认锁定</strong>：各路线主角与剧情免费入队角色（如迪托利希篇 2 章自动加入的艾丝梅拉尔达）默认标记为 <strong>🔒 剧情必有</strong>，无需手动勾选、清空勾选时也会自动保留。</li>
             <li><strong>支援 Lv 零瓶颈</strong>：既然通过吃饭重启章节刷满全员支援，下面所有<strong>零消耗/纯问答/砍价 10G</strong>角色全部建议四线顺手白嫖，名声到了直接点。</li>
             <li><strong>早挖防压级</strong>：未挖角角色自动升级吃不到优质职业补正，拖到名声 9～10 再挖会变弱，所以<strong>强力多线核心优先挑名声 2～7 的路线早挖</strong>（如赛奥朵拉篇名 5 挖西洛可、名 5 挖罗蕾塔、凯/赛名 6 挖哪吒、迪/蕾名 4 挖奇洛伊卡）。</li>
@@ -1295,15 +1311,15 @@
 
     const STORAGE_KEY = "fe_fw_recruit_checks_v1";
     const THEME_KEY = "fe_fw_theme_v1";
-    const SYS_KEY = "fe_fw_tier_sys_v1";
+    const SYS_KEY = "fe_fw_tier_board_v2";
     let checks = {};
     try {
       checks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     } catch (e) { checks = {}; }
 
-    const SYSTEMS = window.FE_SYSTEMS || [{ id: "consensus", name: "综合总评", short: "综合总评", desc: "" }];
-    let currentSys = localStorage.getItem(SYS_KEY) || "consensus";
-    if (!SYSTEMS.some(s => s.id === currentSys)) currentSys = "consensus";
+    const SYSTEMS = window.FE_SYSTEMS || [{ id: "anna", name: "安娜手帖榜", short: "安娜", desc: "" }];
+    let currentSys = localStorage.getItem(SYS_KEY) || "anna";
+    if (!SYSTEMS.some(s => s.id === currentSys)) currentSys = "anna";
 
     let currentRoute = "凯伊";
     const DATA = window.FE_DATA || [];
@@ -1351,23 +1367,40 @@
     }
 
     function getCharTier(c, sysId = currentSys) {
-      return (c.tiers && c.tiers[sysId]) || c.tier || "—";
+      return (c.tiers && c.tiers[sysId]) || "—";
     }
 
     function getCharLevel(c, sysId = currentSys) {
       return (c.tierLevels && c.tierLevels[sysId] !== undefined) ? c.tierLevels[sysId] : 5;
     }
 
-    function tierBadge(c, sysId = currentSys, showScore = true) {
+    function weightedBadge(c) {
+      const wt = c.weightedTier || "—";
+      const ws = c.weightedScore;
+      const lv = c.weightedLevel !== undefined ? c.weightedLevel : 5;
+      const tip = `多榜加权总评（综合 ${c.boardCount || 0} 张独立榜单）：${wt}${ws != null ? ` · ${ws}分` : ""}`;
+      return `<span class="badge b-lv${lv}" title="${tip}">综${wt}${ws != null ? `·${ws}` : ""}</span>`;
+    }
+
+    function boardBadge(c, sysId = currentSys, withPrefix = true) {
       const val = getCharTier(c, sysId);
       const lv = getCharLevel(c, sysId);
-      const scoreTxt = (showScore && sysId === "consensus" && c.consensusScore != null) ? ` · ${c.consensusScore}` : "";
-      return `<span class="badge b-lv${lv}" title="当前评测体系：${(SYSTEMS.find(s => s.id === sysId) || {}).name || sysId}">${val}${scoreTxt}</span>`;
+      const sysObj = SYSTEMS.find(s => s.id === sysId) || { short: sysId, name: sysId };
+      const scoreTxt = (sysId === "anna" && c.annaScore != null) ? `·${c.annaScore}` : "";
+      const prefix = withPrefix ? `${sysObj.short} ` : "";
+      return `<span class="badge b-board blv${lv}" title="${sysObj.name}：${val}${scoreTxt}">${prefix}${val}${scoreTxt}</span>`;
+    }
+
+    function tierBadge(c) {
+      return `${weightedBadge(c)}${boardBadge(c, currentSys, true)}`;
     }
 
     function syncTierFilterOptions() {
       const sel = document.getElementById("matrixTier");
       const prev = sel.value;
+      const sysObj = SYSTEMS.find(s => s.id === currentSys) || { short: currentSys };
+
+      const wTiers = ["SS", "S", "A", "B", "C", "D"].filter(t => PART1_CHARS.some(c => c.weightedTier === t));
       const seen = [];
       const orderMap = {};
       PART1_CHARS.forEach(c => {
@@ -1379,9 +1412,15 @@
         }
       });
       seen.sort((a, b) => (orderMap[a] - orderMap[b]) || a.localeCompare(b));
-      sel.innerHTML = `<option value="all">全部强度 (${(SYSTEMS.find(s => s.id === currentSys) || {}).short || ""})</option>` +
-        seen.map(t => `<option value="${t}">${t}</option>`).join("");
-      sel.value = seen.includes(prev) ? prev : "all";
+
+      const opts = [
+        `<option value="all">全部强度</option>`,
+        `<optgroup label="按加权总评">${wTiers.map(t => `<option value="w:${t}">加权总评 ${t}</option>`).join("")}</optgroup>`,
+        `<optgroup label="按当前单榜（${sysObj.short}）">${seen.map(t => `<option value="b:${t}">${sysObj.short} ${t}</option>`).join("")}</optgroup>`
+      ].join("");
+      sel.innerHTML = opts;
+      const validVals = new Set(["all", ...wTiers.map(t => `w:${t}`), ...seen.map(t => `b:${t}`)]);
+      sel.value = validVals.has(prev) ? prev : "all";
     }
 
     function pillLines(c, r) {
@@ -1689,7 +1728,10 @@
 
       const list = PART1_CHARS.filter(c => {
         if (cat !== "all" && c.cat !== cat) return false;
-        if (tier !== "all" && getCharTier(c, currentSys) !== tier) return false;
+        if (tier !== "all") {
+          if (tier.startsWith("w:") && c.weightedTier !== tier.slice(2)) return false;
+          if (tier.startsWith("b:") && getCharTier(c, currentSys) !== tier.slice(2)) return false;
+        }
         if (onlyUn && isAnyCollected(c)) return false;
         if (q) {
           const blob = [
@@ -1916,16 +1958,20 @@
       ` : "";
 
       const multiTierHtml = `
-        <h4 style="margin:14px 0 6px;">🏆 各大权威评测体系强度横评${c.consensusScore != null ? `（多源综合分 ${c.consensusScore}）` : ""}</h4>
+        <h4 style="margin:14px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span>🏆 多榜加权总评 & 8 大独立单榜横评</span>
+          ${weightedBadge(c)}
+          <span style="font-size:12px;font-weight:500;color:var(--text-muted);">（综合 ${c.boardCount || 0} 张独立榜单加权）</span>
+        </h4>
         <div class="tier-compare-grid">
           ${SYSTEMS.map(s => `
             <div class="tc-item ${s.id === currentSys ? "active-sys" : ""}">
               <span style="font-weight:700;color:var(--text-muted);">${s.short}</span>
-              ${tierBadge(c, s.id, false)}
+              ${boardBadge(c, s.id, false)}
             </div>
           `).join("")}
         </div>
-        ${c.annaNote ? `<div class="card-reason" style="margin-bottom:10px;"><strong>📝 多源实评摘要（安娜手帖）：</strong>${c.annaNote}</div>` : ""}
+        ${c.annaNote ? `<div class="card-reason" style="margin-bottom:10px;"><strong>📝 安娜手帖实评摘要：</strong>${c.annaNote}</div>` : ""}
       `;
 
       document.getElementById("charModalBody").innerHTML = `

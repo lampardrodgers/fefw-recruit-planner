@@ -1,21 +1,21 @@
 window.FE_SYSTEMS = [
   {
-    "id": "consensus",
-    "name": "综合总评（安娜手帖·多源加权）",
-    "short": "综合总评",
-    "desc": "聚合日/英/中及高难共28份评测的加权总分（SS/S/A/B/C/D）"
+    "id": "anna",
+    "name": "安娜手帖榜（annasnotebook）",
+    "short": "安娜",
+    "desc": "annasnotebook.net 独立梯度榜（SS～D，含站内分）"
   },
   {
     "id": "game8",
     "name": "Game8 日版全程榜",
-    "short": "Game8日版",
+    "short": "Game8",
     "desc": "日本 Game8 全程综合强度榜（普通+困难，SS～D）"
   },
   {
     "id": "gamewith",
     "name": "GameWith 全程榜",
-    "short": "GameWith",
-    "desc": "日本 GameWith 全程强度榜（第0档～第4档）"
+    "short": "GW",
+    "desc": "日本 GameWith 全程强度榜（Tier 0～Tier 4）"
   },
   {
     "id": "altema",
@@ -32,20 +32,20 @@ window.FE_SYSTEMS = [
   {
     "id": "qiongyuan",
     "name": "穹渊全程榜（中文大佬）",
-    "short": "穹渊中文榜",
+    "short": "穹渊",
     "desc": "中文社区「穹渊」全程强度榜（SS/S+/S/A/B/C）"
   },
   {
     "id": "enel",
     "name": "Enel 全程榜（欧美硬核）",
-    "short": "Enel欧美榜",
+    "short": "Enel",
     "desc": "欧美硬核战棋评测者 Enel 全程榜（顶尖～不推荐）"
   },
   {
     "id": "hard_nobless",
     "name": "困难经典无加护榜（高难实测）",
-    "short": "困难无加护",
-    "desc": "高难限制玩法（困难经典不用加护）实战强度榜（S～D）"
+    "short": "无加护",
+    "desc": "高难限制玩法（困难经典不用加护）实战榜（S～D）"
   }
 ];
 
@@ -146,7 +146,7 @@ window.FE_DATA = [
     "consensusScore": 91,
     "annaNote": "个人特技让周围 2 格敌人的冥府加护失效，圣焰技对冥魔特攻，为第三部量身定做",
     "tiers": {
-      "consensus": "SS",
+      "anna": "SS",
       "game8": "SS",
       "gamewith": "Tier 0",
       "altema": "SSS",
@@ -156,7 +156,7 @@ window.FE_DATA = [
       "hard_nobless": "S"
     },
     "tierLevels": {
-      "consensus": 0,
+      "anna": 0,
       "game8": 0,
       "gamewith": 0,
       "altema": 0,
@@ -164,7 +164,12 @@ window.FE_DATA = [
       "qiongyuan": 0,
       "enel": 1,
       "hard_nobless": 0
-    }
+    },
+    "annaScore": 91,
+    "weightedScore": 92,
+    "weightedTier": "SS",
+    "weightedLevel": 0,
+    "boardCount": 8
   },
   {
     "id": "chr-4",
@@ -210,7 +215,7 @@ window.FE_DATA = [
     ],
     "recruitText": "第1部四主角之一；选定其它主角时可在第1部通过招募加入。",
     "cat": "lord",
-    "tier": "S",
+    "tier": "SS",
     "recRoutes": [
       "凯伊"
     ],
@@ -267,7 +272,7 @@ window.FE_DATA = [
     "consensusScore": 81,
     "annaNote": "移动+1，三招按魔力算的范围圣焰技，第一部清场最强；第三部圣焰技被冥府加护压低伤害，改骑马拿枪剑，靠全队数一数二的机动抢位置。",
     "tiers": {
-      "consensus": "S",
+      "anna": "S",
       "game8": "SS",
       "gamewith": "Tier 1",
       "altema": "SS",
@@ -277,7 +282,7 @@ window.FE_DATA = [
       "hard_nobless": "A+"
     },
     "tierLevels": {
-      "consensus": 1,
+      "anna": 1,
       "game8": 0,
       "gamewith": 0,
       "altema": 1,
@@ -285,7 +290,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 1,
       "hard_nobless": 1
-    }
+    },
+    "annaScore": 81,
+    "weightedScore": 86,
+    "weightedTier": "SS",
+    "weightedLevel": 0,
+    "boardCount": 8
   },
   {
     "id": "chr-5",
@@ -385,7 +395,7 @@ window.FE_DATA = [
     "consensusScore": 91,
     "annaNote": "成长总和第一、技巧60，必杀稳，配必圣宝珠回血，单挑强。",
     "tiers": {
-      "consensus": "SS",
+      "anna": "SS",
       "game8": "SS",
       "gamewith": "Tier 0",
       "altema": "SSS",
@@ -395,7 +405,7 @@ window.FE_DATA = [
       "hard_nobless": "S"
     },
     "tierLevels": {
-      "consensus": 0,
+      "anna": 0,
       "game8": 0,
       "gamewith": 0,
       "altema": 0,
@@ -403,7 +413,12 @@ window.FE_DATA = [
       "qiongyuan": 0,
       "enel": 0,
       "hard_nobless": 0
-    }
+    },
+    "annaScore": 91,
+    "weightedScore": 95,
+    "weightedTier": "SS",
+    "weightedLevel": 0,
+    "boardCount": 8
   },
   {
     "id": "chr-6",
@@ -504,7 +519,7 @@ window.FE_DATA = [
     "consensusScore": 76,
     "annaNote": "生命成长70全员最高，有30%概率伤害减半、远程投掷圣焰战技，但初始能力差。",
     "tiers": {
-      "consensus": "S",
+      "anna": "S",
       "game8": "SS",
       "gamewith": "Tier 2",
       "altema": "SS",
@@ -514,7 +529,7 @@ window.FE_DATA = [
       "hard_nobless": "A"
     },
     "tierLevels": {
-      "consensus": 1,
+      "anna": 1,
       "game8": 0,
       "gamewith": 1,
       "altema": 1,
@@ -522,7 +537,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 2,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 76,
+    "weightedScore": 81,
+    "weightedTier": "S",
+    "weightedLevel": 1,
+    "boardCount": 8
   },
   {
     "id": "chr-7",
@@ -623,7 +643,7 @@ window.FE_DATA = [
     "consensusScore": 91,
     "annaNote": "速度成长65全员最高，圣焰战技可群体加力量、一次范围再行动，是顶尖辅助。",
     "tiers": {
-      "consensus": "SS",
+      "anna": "SS",
       "game8": "SS",
       "gamewith": "Tier 1",
       "altema": "SS",
@@ -633,7 +653,7 @@ window.FE_DATA = [
       "hard_nobless": "S"
     },
     "tierLevels": {
-      "consensus": 0,
+      "anna": 0,
       "game8": 0,
       "gamewith": 0,
       "altema": 1,
@@ -641,7 +661,12 @@ window.FE_DATA = [
       "qiongyuan": 0,
       "enel": 0,
       "hard_nobless": 0
-    }
+    },
+    "annaScore": 91,
+    "weightedScore": 91,
+    "weightedTier": "SS",
+    "weightedLevel": 0,
+    "boardCount": 8
   },
   {
     "id": "chr-8",
@@ -682,7 +707,7 @@ window.FE_DATA = [
     ],
     "recruitText": "凯伊篇 1部1章 剧情加入；其它主角篇需招募。 凯伊外传「大逃亡」可达成其招募条件之一。",
     "cat": "home",
-    "tier": "B",
+    "tier": "A",
     "recRoutes": [
       "凯伊"
     ],
@@ -745,7 +770,7 @@ window.FE_DATA = [
     "consensusScore": 57,
     "annaNote": "对友军用的战技射程 +1，隔两格跳舞、远程治疗早；HP、防守很低",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "B",
       "gamewith": "Tier 3",
       "altema": "A",
@@ -755,7 +780,7 @@ window.FE_DATA = [
       "hard_nobless": "B+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 3,
       "gamewith": 3,
       "altema": 3,
@@ -763,7 +788,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 2,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 57,
+    "weightedScore": 62,
+    "weightedTier": "A",
+    "weightedLevel": 2,
+    "boardCount": 8
   },
   {
     "id": "chr-9",
@@ -863,7 +893,7 @@ window.FE_DATA = [
     "consensusScore": 59,
     "annaNote": "技巧60、弓战技射程+1，凯伊篇初始可用，第一部强、第三部相对落后。",
     "tiers": {
-      "consensus": "A",
+      "anna": "A",
       "game8": "A",
       "gamewith": "Tier 2",
       "altema": "S",
@@ -873,7 +903,7 @@ window.FE_DATA = [
       "hard_nobless": "A"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 2,
       "game8": 2,
       "gamewith": 1,
       "altema": 2,
@@ -881,7 +911,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 3,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 59,
+    "weightedScore": 70,
+    "weightedTier": "A",
+    "weightedLevel": 2,
+    "boardCount": 8
   },
   {
     "id": "chr-10",
@@ -920,7 +955,7 @@ window.FE_DATA = [
     ],
     "recruitText": "满足招募条件后完成支线「乌尔坦德的要求」（柯罗伊欧斯堡垒寻找装有礼物的盒子）后加入。",
     "cat": "home",
-    "tier": "C",
+    "tier": "B",
     "recRoutes": [
       "凯伊"
     ],
@@ -980,7 +1015,7 @@ window.FE_DATA = [
     "consensusScore": 40,
     "annaNote": "擅长枪和白魔法，相邻队友战后回血；法术表弱，容易被其他法师替代。",
     "tiers": {
-      "consensus": "C",
+      "anna": "C",
       "game8": "A",
       "gamewith": "Tier 3",
       "altema": "B",
@@ -990,7 +1025,7 @@ window.FE_DATA = [
       "hard_nobless": "B+"
     },
     "tierLevels": {
-      "consensus": 4,
+      "anna": 4,
       "game8": 2,
       "gamewith": 3,
       "altema": 4,
@@ -998,7 +1033,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 4,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 40,
+    "weightedScore": 54,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-11",
@@ -1092,7 +1132,7 @@ window.FE_DATA = [
     "consensusScore": 57,
     "annaNote": "魔力50、魔防45的黑魔法炮台，自带强力暗魔法；速度35难追击，辅助魔法少，第三部黑魔法被冥府加护压低伤害后作用变小。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "S",
       "gamewith": "Tier 3",
       "altema": "A",
@@ -1102,7 +1142,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 1,
       "gamewith": 3,
       "altema": 3,
@@ -1110,7 +1150,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 2,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 57,
+    "weightedScore": 59,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-12",
@@ -1213,7 +1258,7 @@ window.FE_DATA = [
     "consensusScore": 74,
     "annaNote": "力量、HP 55 加「怪力」减重，投枪战技远近都能打；魔防低怕法师",
     "tiers": {
-      "consensus": "S",
+      "anna": "S",
       "game8": "S",
       "gamewith": "Tier 2",
       "altema": "S",
@@ -1223,7 +1268,7 @@ window.FE_DATA = [
       "hard_nobless": "A"
     },
     "tierLevels": {
-      "consensus": 1,
+      "anna": 1,
       "game8": 1,
       "gamewith": 1,
       "altema": 2,
@@ -1231,7 +1276,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 1,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 74,
+    "weightedScore": 79,
+    "weightedTier": "S",
+    "weightedLevel": 1,
+    "boardCount": 8
   },
   {
     "id": "chr-13",
@@ -1332,7 +1382,7 @@ window.FE_DATA = [
     "consensusScore": 52,
     "annaNote": "HP 50、力量 45，和相邻敌人战斗命中 +10；技巧 35、魔防 25，迪托利希篇里最弱的一环",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "B",
       "gamewith": "Tier 3",
       "altema": "B",
@@ -1342,7 +1392,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 3,
       "gamewith": 3,
       "altema": 4,
@@ -1350,7 +1400,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 3,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 52,
+    "weightedScore": 53,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-14",
@@ -1444,7 +1499,7 @@ window.FE_DATA = [
     "consensusScore": 50,
     "annaNote": "魔力45、技巧50，命中稳，赛奥朵拉篇从1级就能养；相邻队友技巧+3，但黑白魔法都普通，队里有更强的法师时排不上。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "A",
       "gamewith": "Tier 3",
       "altema": "C",
@@ -1454,7 +1509,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 2,
       "gamewith": 3,
       "altema": 5,
@@ -1462,7 +1517,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 3,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 50,
+    "weightedScore": 53,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-15",
@@ -1504,7 +1564,7 @@ window.FE_DATA = [
     ],
     "recruitText": "赛奥朵拉篇 1部1章 剧情加入；其它主角篇需招募。 不可招募：凯伊篇、迪托利希篇、蕾达篇。",
     "cat": "home",
-    "tier": "A",
+    "tier": "B",
     "recRoutes": [
       "赛奥朵拉"
     ],
@@ -1555,7 +1615,7 @@ window.FE_DATA = [
     "consensusScore": 59,
     "annaNote": "力量60全员最高，战技攻击+3，35级起用战技还有30%几率伤害变1.5倍，是一击秒人最可靠的斧手；速度25、技巧30，要另外补命中。",
     "tiers": {
-      "consensus": "A",
+      "anna": "A",
       "game8": "B",
       "gamewith": "Tier 3",
       "altema": "B",
@@ -1565,7 +1625,7 @@ window.FE_DATA = [
       "hard_nobless": "A"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 2,
       "game8": 3,
       "gamewith": 3,
       "altema": 4,
@@ -1573,7 +1633,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 2,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 59,
+    "weightedScore": 59,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-16",
@@ -1675,7 +1740,7 @@ window.FE_DATA = [
     "consensusScore": 48,
     "annaNote": "技巧55、幸运50，命中100%时攻击+5，打飞行兵和骑兵很准；弓手线练到60级能力和皮特鲁、哈尔温差不多，又没有射程加成，当补位弓手用。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "A",
       "gamewith": "Tier 2",
       "altema": "B",
@@ -1685,7 +1750,7 @@ window.FE_DATA = [
       "hard_nobless": "B"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 2,
       "gamewith": 1,
       "altema": 4,
@@ -1693,7 +1758,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 4,
       "hard_nobless": 3
-    }
+    },
+    "annaScore": 48,
+    "weightedScore": 61,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-17",
@@ -1798,7 +1868,7 @@ window.FE_DATA = [
     "consensusScore": 48,
     "annaNote": "先攻回避+15，35级起每打倒一人速度+2（最多+10），打顺了几乎都能追击；力量成长40，先当土匪补力量，再转驭龙兵、飞龙将领，比骑马合适。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "B",
       "gamewith": "Tier 3",
       "altema": "B",
@@ -1808,7 +1878,7 @@ window.FE_DATA = [
       "hard_nobless": "B+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 3,
       "gamewith": 3,
       "altema": 4,
@@ -1816,7 +1886,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 3,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 48,
+    "weightedScore": 55,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-18",
@@ -1915,7 +1990,7 @@ window.FE_DATA = [
     "consensusScore": 55,
     "annaNote": "受到伤害恒为 90%，重装移动 +1 能抢前线；速度、魔防低，克制关系鲜明",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "B",
       "gamewith": "Tier 3",
       "altema": "A",
@@ -1925,7 +2000,7 @@ window.FE_DATA = [
       "hard_nobless": "B"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 3,
       "gamewith": 3,
       "altema": 3,
@@ -1933,7 +2008,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 2,
       "hard_nobless": 3
-    }
+    },
+    "annaScore": 55,
+    "weightedScore": 58,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-19",
@@ -2040,7 +2120,7 @@ window.FE_DATA = [
     "consensusScore": 77,
     "annaNote": "剑和黑白魔法都能用，战后回复5点生命，战斗时还随机加回避，前两部怎么练都强；第三部当法师魔力偏低，60级德鲁伊约50，拿剑当前排或用全体圣疗、传送辅助更好。",
     "tiers": {
-      "consensus": "S",
+      "anna": "S",
       "game8": "SS",
       "gamewith": "Tier 2",
       "altema": "S",
@@ -2050,7 +2130,7 @@ window.FE_DATA = [
       "hard_nobless": "A"
     },
     "tierLevels": {
-      "consensus": 1,
+      "anna": 1,
       "game8": 0,
       "gamewith": 1,
       "altema": 2,
@@ -2058,7 +2138,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 1,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 77,
+    "weightedScore": 79,
+    "weightedTier": "S",
+    "weightedLevel": 1,
+    "boardCount": 8
   },
   {
     "id": "chr-20",
@@ -2161,7 +2246,7 @@ window.FE_DATA = [
     "consensusScore": 68,
     "annaNote": "魔力50，装备魔法必杀+10，托隆、雷暴、远程圣疗、沉默、狂乱都能学，每回合都有事做；速度35、防守30，第二部起别指望靠圣吸硬扛。",
     "tiers": {
-      "consensus": "A",
+      "anna": "A",
       "game8": "A",
       "gamewith": "Tier 2",
       "altema": "A",
@@ -2171,7 +2256,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 2,
       "game8": 2,
       "gamewith": 1,
       "altema": 3,
@@ -2179,7 +2264,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 2,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 68,
+    "weightedScore": 68,
+    "weightedTier": "A",
+    "weightedLevel": 2,
+    "boardCount": 8
   },
   {
     "id": "chr-21",
@@ -2283,7 +2373,7 @@ window.FE_DATA = [
     "consensusScore": 67,
     "annaNote": "个人特技让升级更容易长点，HP、力量、速度、技巧成长均为 50（防守 40、幸运 30）；初始低但大器晚成，适合多线不同职业再合并",
     "tiers": {
-      "consensus": "A",
+      "anna": "A",
       "game8": "S",
       "gamewith": "Tier 2",
       "altema": "S",
@@ -2293,7 +2383,7 @@ window.FE_DATA = [
       "hard_nobless": "B+"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 2,
       "game8": 1,
       "gamewith": 1,
       "altema": 2,
@@ -2301,7 +2391,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 1,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 67,
+    "weightedScore": 73,
+    "weightedTier": "A",
+    "weightedLevel": 2,
+    "boardCount": 8
   },
   {
     "id": "chr-22",
@@ -2346,7 +2441,7 @@ window.FE_DATA = [
     ],
     "recruitText": "隐藏角色：第1部完成「贝特兰外传」后，第3部1区分剧情加入。",
     "cat": "hidden",
-    "tier": "A",
+    "tier": "S",
     "recRoutes": [],
     "primary": "第3部1区分",
     "costType": "隐藏(外传)",
@@ -2403,7 +2498,7 @@ window.FE_DATA = [
     "consensusScore": 68,
     "annaNote": "力量 55、技巧 50、防守 45 的全面前排，圣焰技按需加命中或回避；第三部才加入，魔防低",
     "tiers": {
-      "consensus": "A",
+      "anna": "A",
       "game8": "S",
       "gamewith": "Tier 1",
       "altema": "SS",
@@ -2413,7 +2508,7 @@ window.FE_DATA = [
       "hard_nobless": "A+"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 2,
       "game8": 1,
       "gamewith": 0,
       "altema": 1,
@@ -2421,7 +2516,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 2,
       "hard_nobless": 1
-    }
+    },
+    "annaScore": 68,
+    "weightedScore": 80,
+    "weightedTier": "S",
+    "weightedLevel": 1,
+    "boardCount": 8
   },
   {
     "id": "chr-23",
@@ -2522,7 +2622,7 @@ window.FE_DATA = [
     "consensusScore": 76,
     "annaNote": "40级入队，圣焰战技能让一片敌人命中、攻速减半，或互换防守和魔防，不靠自身能力也好用，第三部每张图都值得带。",
     "tiers": {
-      "consensus": "S",
+      "anna": "S",
       "game8": "S",
       "gamewith": "Tier 3",
       "altema": "S",
@@ -2532,7 +2632,7 @@ window.FE_DATA = [
       "hard_nobless": "S"
     },
     "tierLevels": {
-      "consensus": 1,
+      "anna": 1,
       "game8": 1,
       "gamewith": 3,
       "altema": 2,
@@ -2540,7 +2640,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 1,
       "hard_nobless": 0
-    }
+    },
+    "annaScore": 76,
+    "weightedScore": 75,
+    "weightedTier": "S",
+    "weightedLevel": 1,
+    "boardCount": 8
   },
   {
     "id": "chr-24",
@@ -2641,7 +2746,7 @@ window.FE_DATA = [
     "consensusScore": 76,
     "annaNote": "力量、防守、魔防成长都是 60，物魔都能扛还能自奶；速度 10 是硬伤",
     "tiers": {
-      "consensus": "S",
+      "anna": "S",
       "game8": "SS",
       "gamewith": "Tier 1",
       "altema": "SS",
@@ -2651,7 +2756,7 @@ window.FE_DATA = [
       "hard_nobless": "A"
     },
     "tierLevels": {
-      "consensus": 1,
+      "anna": 1,
       "game8": 0,
       "gamewith": 0,
       "altema": 1,
@@ -2659,7 +2764,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 1,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 76,
+    "weightedScore": 84,
+    "weightedTier": "S",
+    "weightedLevel": 1,
+    "boardCount": 8
   },
   {
     "id": "chr-25",
@@ -2702,7 +2812,7 @@ window.FE_DATA = [
     ],
     "recruitText": "隐藏角色：第1部完成「爱娜特莉亚外传」后，第3部2区分剧情加入。",
     "cat": "hidden",
-    "tier": "A",
+    "tier": "S",
     "recRoutes": [],
     "primary": "第3部2区分",
     "costType": "隐藏(外传)",
@@ -2759,7 +2869,7 @@ window.FE_DATA = [
     "consensusScore": 72,
     "annaNote": "40级才入队，同转德鲁伊到60级魔力约52，比从头练的奥琳琵娅、法毕欧低6点左右；胜在速度快、裁决之剑连打两次，第三部越往后越强。",
     "tiers": {
-      "consensus": "A",
+      "anna": "A",
       "game8": "S",
       "gamewith": "Tier 2",
       "altema": "S",
@@ -2769,7 +2879,7 @@ window.FE_DATA = [
       "hard_nobless": "B"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 2,
       "game8": 1,
       "gamewith": 1,
       "altema": 2,
@@ -2777,7 +2887,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 1,
       "hard_nobless": 3
-    }
+    },
+    "annaScore": 72,
+    "weightedScore": 76,
+    "weightedTier": "S",
+    "weightedLevel": 1,
+    "boardCount": 8
   },
   {
     "id": "chr-31",
@@ -2874,7 +2989,7 @@ window.FE_DATA = [
     "consensusScore": 42,
     "annaNote": "防守、技巧 50，敌方阶段第一次战斗伤害减半，开怪卡位很稳；第三部中途才来",
     "tiers": {
-      "consensus": "C",
+      "anna": "C",
       "game8": "B",
       "gamewith": "Tier 3",
       "altema": "B",
@@ -2884,7 +2999,7 @@ window.FE_DATA = [
       "hard_nobless": "D"
     },
     "tierLevels": {
-      "consensus": 4,
+      "anna": 4,
       "game8": 3,
       "gamewith": 3,
       "altema": 4,
@@ -2892,7 +3007,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 4,
       "hard_nobless": 5
-    }
+    },
+    "annaScore": 42,
+    "weightedScore": 47,
+    "weightedTier": "C",
+    "weightedLevel": 4,
+    "boardCount": 8
   },
   {
     "id": "chr-34",
@@ -2990,7 +3110,7 @@ window.FE_DATA = [
     "consensusScore": 67,
     "annaNote": "力量、魔力都 45、速度 50 的手甲双修，专属武器对飞行特攻；只有序章和第三部能用",
     "tiers": {
-      "consensus": "A",
+      "anna": "A",
       "game8": "B",
       "gamewith": "Tier 2",
       "altema": "S",
@@ -3000,7 +3120,7 @@ window.FE_DATA = [
       "hard_nobless": "A"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 2,
       "game8": 3,
       "gamewith": 1,
       "altema": 2,
@@ -3008,7 +3128,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 3,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 67,
+    "weightedScore": 69,
+    "weightedTier": "A",
+    "weightedLevel": 2,
+    "boardCount": 8
   },
   {
     "id": "chr-35",
@@ -3106,7 +3231,7 @@ window.FE_DATA = [
     "consensusScore": 58,
     "annaNote": "魔力、技巧、速度全 45、装备魔法命中 +10，黑白魔法都擅长；只有序章和第三部能用",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "B",
       "gamewith": "Tier 3",
       "altema": "A",
@@ -3116,7 +3241,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 3,
       "gamewith": 3,
       "altema": 3,
@@ -3124,7 +3249,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 2,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 58,
+    "weightedScore": 61,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-36",
@@ -3163,7 +3293,7 @@ window.FE_DATA = [
     ],
     "recruitText": "仅迪托利希篇可挖角：第1部 9月17日当天完成贝特兰外传「布里吉特王的亲善赛」，且贝特兰的队伍在大剑斗祭本战被淘汰（第 11 章主线迪托利希击败贝特兰，剧情自动发生），支援LV3、名声LV10，第12章（11月4日起）可挖角。 不可招募：凯伊篇、赛奥朵拉篇、蕾达篇。",
     "cat": "single",
-    "tier": "C",
+    "tier": "B",
     "recRoutes": [
       "迪托利希"
     ],
@@ -3217,7 +3347,7 @@ window.FE_DATA = [
     "consensusScore": 33,
     "annaNote": "力量、HP 50 的骑兵前排，相邻队友防守 +3；只能在迪托利希篇第 12 章挖，来得太晚",
     "tiers": {
-      "consensus": "C",
+      "anna": "C",
       "game8": "B",
       "gamewith": "Tier 3",
       "altema": "C",
@@ -3227,7 +3357,7 @@ window.FE_DATA = [
       "hard_nobless": "B"
     },
     "tierLevels": {
-      "consensus": 4,
+      "anna": 4,
       "game8": 3,
       "gamewith": 3,
       "altema": 5,
@@ -3235,7 +3365,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 4,
       "hard_nobless": 3
-    }
+    },
+    "annaScore": 33,
+    "weightedScore": 48,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-37",
@@ -3341,7 +3476,7 @@ window.FE_DATA = [
     "consensusScore": 40,
     "annaNote": "周围 2 格队友能直接用道具袋，剑弓都擅长；力量 35，要先打谭利穆恩外传，蕾达篇挖不到",
     "tiers": {
-      "consensus": "C",
+      "anna": "C",
       "game8": "B",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -3351,7 +3486,7 @@ window.FE_DATA = [
       "hard_nobless": "B+"
     },
     "tierLevels": {
-      "consensus": 4,
+      "anna": 4,
       "game8": 3,
       "gamewith": 4,
       "altema": 5,
@@ -3359,7 +3494,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 4,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 40,
+    "weightedScore": 45,
+    "weightedTier": "C",
+    "weightedLevel": 4,
+    "boardCount": 8
   },
   {
     "id": "chr-38",
@@ -3400,7 +3540,7 @@ window.FE_DATA = [
     ],
     "recruitText": "第1部通过招募（名声等级、支援等级、外传等条件）加入。 欧露赫露外传「欧露赫露的牵挂」可达成其招募条件之一。",
     "cat": "free4",
-    "tier": "C",
+    "tier": "B",
     "recRoutes": [
       "凯伊",
       "迪托利希",
@@ -3466,7 +3606,7 @@ window.FE_DATA = [
     "consensusScore": 32,
     "annaNote": "技巧 60 的弓剑手，追击时命中必杀 +10；要先打欧露赫露外传才能挖，加入晚",
     "tiers": {
-      "consensus": "C",
+      "anna": "C",
       "game8": "A",
       "gamewith": "Tier 3",
       "altema": "C",
@@ -3476,7 +3616,7 @@ window.FE_DATA = [
       "hard_nobless": "B+"
     },
     "tierLevels": {
-      "consensus": 4,
+      "anna": 4,
       "game8": 2,
       "gamewith": 3,
       "altema": 5,
@@ -3484,7 +3624,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 4,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 32,
+    "weightedScore": 51,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-39",
@@ -3586,7 +3731,7 @@ window.FE_DATA = [
     "consensusScore": 51,
     "annaNote": "拉近队友后还能再放辅助魔法，35级起相邻队友速度+4，会救援和全体圣疗，第三部很顶用的辅助；要先打爱娜特莉亚外传，只在两条线能挖。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "B",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -3596,7 +3741,7 @@ window.FE_DATA = [
       "hard_nobless": "B+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 3,
       "gamewith": 4,
       "altema": 5,
@@ -3604,7 +3749,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 2,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 51,
+    "weightedScore": 50,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-40",
@@ -3709,7 +3859,7 @@ window.FE_DATA = [
     "consensusScore": 49,
     "annaNote": "周围2格队友按魅力一半的几率必避+10，35级起再加命中和必杀，还会托隆、雷暴；生命30、防守20极脆，白魔法只有治疗和冰封。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "B",
       "gamewith": "Tier 3",
       "altema": "B",
@@ -3719,7 +3869,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 3,
       "gamewith": 3,
       "altema": 4,
@@ -3727,7 +3877,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 3,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 49,
+    "weightedScore": 51,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-41",
@@ -3767,7 +3922,7 @@ window.FE_DATA = [
     ],
     "recruitText": "第1部通过招募（名声等级、支援等级、外传等条件）加入。",
     "cat": "free4",
-    "tier": "B",
+    "tier": "C",
     "recRoutes": [
       "凯伊",
       "迪托利希",
@@ -3833,7 +3988,7 @@ window.FE_DATA = [
     "consensusScore": 46,
     "annaNote": "生命、力量、幸运都是50，致死伤害按幸运几率留1点HP，35级起每打倒一人幸运+2，剑和斧都擅长；速度35、魔防25，怕法师。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "A",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -3843,7 +3998,7 @@ window.FE_DATA = [
       "hard_nobless": "B"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 2,
       "gamewith": 4,
       "altema": 5,
@@ -3851,7 +4006,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 4,
       "hard_nobless": 3
-    }
+    },
+    "annaScore": 46,
+    "weightedScore": 47,
+    "weightedTier": "C",
+    "weightedLevel": 4,
+    "boardCount": 8
   },
   {
     "id": "chr-42",
@@ -3894,7 +4054,7 @@ window.FE_DATA = [
     ],
     "recruitText": "第1部通过招募（名声等级、支援等级、外传等条件）加入。",
     "cat": "single",
-    "tier": "B",
+    "tier": "A",
     "recRoutes": [
       "凯伊"
     ],
@@ -3959,7 +4119,7 @@ window.FE_DATA = [
     "consensusScore": 52,
     "annaNote": "魔防成长45，重装术练到B再加10点魔防，走重装线物理、魔法都扛得住；走法师线到45级防守只有17左右，一碰就倒。力量、速度平平，别当主攻。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "S",
       "gamewith": "Tier 3",
       "altema": "S",
@@ -3969,7 +4129,7 @@ window.FE_DATA = [
       "hard_nobless": "B"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 1,
       "gamewith": 3,
       "altema": 2,
@@ -3977,7 +4137,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 4,
       "hard_nobless": 3
-    }
+    },
+    "annaScore": 52,
+    "weightedScore": 62,
+    "weightedTier": "A",
+    "weightedLevel": 2,
+    "boardCount": 8
   },
   {
     "id": "chr-43",
@@ -4081,7 +4246,7 @@ window.FE_DATA = [
     "consensusScore": 55,
     "annaNote": "力量、速度45，技巧50，先攻时一半几率攻击+3，擅长剑和拳；防守35、魔防25不算耐打，挖角交涉难。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "S",
       "gamewith": "Tier 3",
       "altema": "A",
@@ -4091,7 +4256,7 @@ window.FE_DATA = [
       "hard_nobless": "B+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 1,
       "gamewith": 3,
       "altema": 3,
@@ -4099,7 +4264,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 5,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 55,
+    "weightedScore": 58,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 7
   },
   {
     "id": "chr-44",
@@ -4140,7 +4310,7 @@ window.FE_DATA = [
     ],
     "recruitText": "凯伊篇 1部3章2月 剧情加入；其它主角篇需招募。",
     "cat": "free4",
-    "tier": "A",
+    "tier": "S",
     "recRoutes": [
       "凯伊",
       "迪托利希",
@@ -4197,7 +4367,7 @@ window.FE_DATA = [
     "consensusScore": 70,
     "annaNote": "速度50，生命、力量、技巧、幸运成长都是45，战斗时随机加命中、回避或必杀，早挖早顶用；魔防20，没有一项特别突出，第三部容易被专精的人比下去。",
     "tiers": {
-      "consensus": "A",
+      "anna": "A",
       "game8": "S",
       "gamewith": "Tier 2",
       "altema": "S",
@@ -4207,7 +4377,7 @@ window.FE_DATA = [
       "hard_nobless": "B+"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 2,
       "game8": 1,
       "gamewith": 1,
       "altema": 2,
@@ -4215,7 +4385,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 2,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 70,
+    "weightedScore": 76,
+    "weightedTier": "S",
+    "weightedLevel": 1,
+    "boardCount": 8
   },
   {
     "id": "chr-45",
@@ -4324,7 +4499,7 @@ window.FE_DATA = [
     "consensusScore": 34,
     "annaNote": "骑马时能从敌人中间穿过去，35级起地形消耗再减2，绕后突袭很灵活；力量40、防守30、魔防25，正面硬拼不如别的骑兵。",
     "tiers": {
-      "consensus": "C",
+      "anna": "C",
       "game8": "D",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -4334,7 +4509,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 4,
+      "anna": 4,
       "game8": 5,
       "gamewith": 4,
       "altema": 5,
@@ -4342,7 +4517,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 4,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 34,
+    "weightedScore": 36,
+    "weightedTier": "C",
+    "weightedLevel": 4,
+    "boardCount": 8
   },
   {
     "id": "chr-46",
@@ -4445,7 +4625,7 @@ window.FE_DATA = [
     "consensusScore": 38,
     "annaNote": "20级骑着罗西南入队，迪托利希篇、蕾达篇早挖转战车兵，第一部又硬又能射；力量、速度成长只有40和35，同练战车到45级力量比穆低10点左右，第三部掉队。",
     "tiers": {
-      "consensus": "C",
+      "anna": "C",
       "game8": "D",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -4455,7 +4635,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 4,
+      "anna": 4,
       "game8": 5,
       "gamewith": 4,
       "altema": 5,
@@ -4463,7 +4643,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 3,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 38,
+    "weightedScore": 40,
+    "weightedTier": "C",
+    "weightedLevel": 4,
+    "boardCount": 8
   },
   {
     "id": "chr-47",
@@ -4506,7 +4691,7 @@ window.FE_DATA = [
     ],
     "recruitText": "第1部通过招募（名声等级、支援等级、外传等条件）加入。",
     "cat": "free4",
-    "tier": "A",
+    "tier": "S",
     "recRoutes": [
       "凯伊",
       "迪托利希",
@@ -4564,7 +4749,7 @@ window.FE_DATA = [
     "consensusScore": 68,
     "annaNote": "速度 55，攻速比敌人高 3 就命中 +20，飞行回避坦；HP 和力偏低",
     "tiers": {
-      "consensus": "A",
+      "anna": "A",
       "game8": "S",
       "gamewith": "Tier 2",
       "altema": "S",
@@ -4574,7 +4759,7 @@ window.FE_DATA = [
       "hard_nobless": "A"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 2,
       "game8": 1,
       "gamewith": 1,
       "altema": 2,
@@ -4582,7 +4767,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 2,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 68,
+    "weightedScore": 76,
+    "weightedTier": "S",
+    "weightedLevel": 1,
+    "boardCount": 8
   },
   {
     "id": "chr-48",
@@ -4677,7 +4867,7 @@ window.FE_DATA = [
     "consensusScore": 35,
     "annaNote": "当战车兵时命中 +20、猛击次数 +2，是专职战车手；离开战车兵个人特技就失效",
     "tiers": {
-      "consensus": "C",
+      "anna": "C",
       "game8": "A",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -4687,7 +4877,7 @@ window.FE_DATA = [
       "hard_nobless": "C"
     },
     "tierLevels": {
-      "consensus": 4,
+      "anna": 4,
       "game8": 2,
       "gamewith": 4,
       "altema": 5,
@@ -4695,7 +4885,12 @@ window.FE_DATA = [
       "qiongyuan": 4,
       "enel": 4,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 35,
+    "weightedScore": 39,
+    "weightedTier": "C",
+    "weightedLevel": 4,
+    "boardCount": 8
   },
   {
     "id": "chr-49",
@@ -4794,7 +4989,7 @@ window.FE_DATA = [
     "consensusScore": 55,
     "annaNote": "速度 55、幸运 50 的飞行兵，身边每个队友加命中回避 +5；HP 30 很脆",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "A",
       "gamewith": "Tier 3",
       "altema": "A",
@@ -4804,7 +4999,7 @@ window.FE_DATA = [
       "hard_nobless": "B+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 2,
       "gamewith": 3,
       "altema": 3,
@@ -4812,7 +5007,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 2,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 55,
+    "weightedScore": 61,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-50",
@@ -4910,7 +5110,7 @@ window.FE_DATA = [
     "consensusScore": 54,
     "annaNote": "HP 50、力量、速度 45 的拳斧前排，三条线都很容易挖；个人特技效果小、魔防 20",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "A",
       "gamewith": "Tier 3",
       "altema": "B",
@@ -4920,7 +5120,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 2,
       "gamewith": 3,
       "altema": 4,
@@ -4928,7 +5128,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 3,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 54,
+    "weightedScore": 55,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-51",
@@ -5031,7 +5236,7 @@ window.FE_DATA = [
     "consensusScore": 47,
     "annaNote": "生命50、魔防40，打倒敌人有几率回满血，治疗里算耐打；凯伊篇第3章名声3级就能挖，早早学会远程圣疗。回复量平平，学不到全体圣疗。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "A",
       "gamewith": "Tier 3",
       "altema": "A",
@@ -5041,7 +5246,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 2,
       "gamewith": 3,
       "altema": 3,
@@ -5049,7 +5254,12 @@ window.FE_DATA = [
       "qiongyuan": 4,
       "enel": 5,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 47,
+    "weightedScore": 50,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 7
   },
   {
     "id": "chr-52",
@@ -5146,7 +5356,7 @@ window.FE_DATA = [
     "consensusScore": 69,
     "annaNote": "回复量+10，35级起回复魔法射程+2，普通圣疗也能隔着奶，前两部最好的治疗；学不到全体圣疗，第三部会被欧露赫露、西洛可、沙兰分走位置。",
     "tiers": {
-      "consensus": "A",
+      "anna": "A",
       "game8": "S",
       "gamewith": "Tier 2",
       "altema": "S",
@@ -5156,7 +5366,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 2,
       "game8": 1,
       "gamewith": 1,
       "altema": 2,
@@ -5164,7 +5374,12 @@ window.FE_DATA = [
       "qiongyuan": 0,
       "enel": 3,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 69,
+    "weightedScore": 73,
+    "weightedTier": "A",
+    "weightedLevel": 2,
+    "boardCount": 8
   },
   {
     "id": "chr-53",
@@ -5206,7 +5421,7 @@ window.FE_DATA = [
     ],
     "recruitText": "第1部通过招募（名声等级、支援等级、外传等条件）加入。",
     "cat": "single",
-    "tier": "B",
+    "tier": "A",
     "recRoutes": [
       "凯伊"
     ],
@@ -5271,7 +5486,7 @@ window.FE_DATA = [
     "consensusScore": 57,
     "annaNote": "力量 50、速度 55 的弓手，打有效/特效目标攻击 +3；双防很低，第一部第 6 章后才来",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "A",
       "gamewith": "Tier 2",
       "altema": "A",
@@ -5281,7 +5496,7 @@ window.FE_DATA = [
       "hard_nobless": "C"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 2,
       "gamewith": 1,
       "altema": 3,
@@ -5289,7 +5504,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 5,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 57,
+    "weightedScore": 65,
+    "weightedTier": "A",
+    "weightedLevel": 2,
+    "boardCount": 7
   },
   {
     "id": "chr-54",
@@ -5329,7 +5549,7 @@ window.FE_DATA = [
     ],
     "recruitText": "第1部通过招募（名声等级、支援等级、外传等条件）加入。",
     "cat": "free4",
-    "tier": "C",
+    "tier": "D",
     "recRoutes": [
       "凯伊",
       "迪托利希",
@@ -5395,7 +5615,7 @@ window.FE_DATA = [
     "consensusScore": 26,
     "annaNote": "生命65、力量50，用斧力量+3，35级起先攻攻击再+6，一斧很重；速度20、魔防10，容易被追击，也怕法师。",
     "tiers": {
-      "consensus": "C",
+      "anna": "C",
       "game8": "C",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -5405,7 +5625,7 @@ window.FE_DATA = [
       "hard_nobless": "C"
     },
     "tierLevels": {
-      "consensus": 4,
+      "anna": 4,
       "game8": 4,
       "gamewith": 4,
       "altema": 5,
@@ -5413,7 +5633,12 @@ window.FE_DATA = [
       "qiongyuan": 5,
       "enel": 4,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 26,
+    "weightedScore": 32,
+    "weightedTier": "D",
+    "weightedLevel": 5,
+    "boardCount": 7
   },
   {
     "id": "chr-55",
@@ -5519,7 +5744,7 @@ window.FE_DATA = [
     "consensusScore": 20,
     "annaNote": "技巧60、用斧命中+10，但力量仅30，高命中补不了伤害不足。",
     "tiers": {
-      "consensus": "D",
+      "anna": "D",
       "game8": "A",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -5529,7 +5754,7 @@ window.FE_DATA = [
       "hard_nobless": "D"
     },
     "tierLevels": {
-      "consensus": 5,
+      "anna": 5,
       "game8": 2,
       "gamewith": 4,
       "altema": 5,
@@ -5537,7 +5762,12 @@ window.FE_DATA = [
       "qiongyuan": 5,
       "enel": 5,
       "hard_nobless": 5
-    }
+    },
+    "annaScore": 20,
+    "weightedScore": 32,
+    "weightedTier": "D",
+    "weightedLevel": 5,
+    "boardCount": 7
   },
   {
     "id": "chr-56",
@@ -5642,7 +5872,7 @@ window.FE_DATA = [
     "consensusScore": 51,
     "annaNote": "力量60、防守50，物理很硬；速度15、魔防低，第三部面对法师吃亏。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "A",
       "gamewith": "Tier 2",
       "altema": "S",
@@ -5652,7 +5882,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 2,
       "gamewith": 1,
       "altema": 2,
@@ -5660,7 +5890,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 4,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 51,
+    "weightedScore": 61,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-57",
@@ -5764,7 +5999,7 @@ window.FE_DATA = [
     "consensusScore": 44,
     "annaNote": "速度60，回避成功的那场战斗攻击+5，又快又能躲；力量35伤害偏低，挖他要做三个委托，来得也晚。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "B",
       "gamewith": "Tier 4",
       "altema": "B",
@@ -5774,7 +6009,7 @@ window.FE_DATA = [
       "hard_nobless": "B+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 3,
       "gamewith": 4,
       "altema": 4,
@@ -5782,7 +6017,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 3,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 44,
+    "weightedScore": 49,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-58",
@@ -5885,7 +6125,7 @@ window.FE_DATA = [
     "consensusScore": 45,
     "annaNote": "速度55，先攻攻速+3，35级起能追击时回避+20，又快又能躲；力量35、魔防20，成长总和只有305，要先补力量。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "B",
       "gamewith": "Tier 3",
       "altema": "B",
@@ -5895,7 +6135,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 3,
       "gamewith": 3,
       "altema": 4,
@@ -5903,7 +6143,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 3,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 45,
+    "weightedScore": 50,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-59",
@@ -6009,7 +6254,7 @@ window.FE_DATA = [
     "consensusScore": 31,
     "annaNote": "魔力 55 全员最高，治疗按幸运概率不耗次数；速度 30、幸运 25，法术表贫乏",
     "tiers": {
-      "consensus": "C",
+      "anna": "C",
       "game8": "C",
       "gamewith": "Tier 4",
       "altema": "B",
@@ -6019,7 +6264,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 4,
+      "anna": 4,
       "game8": 4,
       "gamewith": 4,
       "altema": 4,
@@ -6027,7 +6272,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 4,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 31,
+    "weightedScore": 41,
+    "weightedTier": "C",
+    "weightedLevel": 4,
+    "boardCount": 8
   },
   {
     "id": "chr-60",
@@ -6066,7 +6316,7 @@ window.FE_DATA = [
     ],
     "recruitText": "第1部通过招募（名声等级、支援等级、外传等条件）加入。",
     "cat": "single",
-    "tier": "A",
+    "tier": "B",
     "recRoutes": [
       "赛奥朵拉"
     ],
@@ -6131,7 +6381,7 @@ window.FE_DATA = [
     "consensusScore": 58,
     "annaNote": "力量55、防守45，双方都不能追击时攻击+5，35级起按力量一半的几率伤害变1.5倍，早挖就能扛能秒；速度30、魔防20，躲着法师走。",
     "tiers": {
-      "consensus": "A",
+      "anna": "A",
       "game8": "C",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -6141,7 +6391,7 @@ window.FE_DATA = [
       "hard_nobless": "A"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 2,
       "game8": 4,
       "gamewith": 4,
       "altema": 5,
@@ -6149,7 +6399,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 3,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 58,
+    "weightedScore": 49,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-61",
@@ -6188,7 +6443,7 @@ window.FE_DATA = [
     ],
     "recruitText": "第1部通过招募（名声等级、支援等级、外传等条件）加入。",
     "cat": "single",
-    "tier": "B",
+    "tier": "C",
     "recRoutes": [
       "赛奥朵拉"
     ],
@@ -6253,7 +6508,7 @@ window.FE_DATA = [
     "consensusScore": 46,
     "annaNote": "技巧60的弓手，每战一次命中+2（最多+30），35级起先攻后还能降敌人速度3点；力量、生命成长都是35，打得准但不够疼，自己也脆。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "A",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -6263,7 +6518,7 @@ window.FE_DATA = [
       "hard_nobless": "B"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 2,
       "gamewith": 4,
       "altema": 5,
@@ -6271,7 +6526,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 3,
       "hard_nobless": 3
-    }
+    },
+    "annaScore": 46,
+    "weightedScore": 47,
+    "weightedTier": "C",
+    "weightedLevel": 4,
+    "boardCount": 8
   },
   {
     "id": "chr-62",
@@ -6376,7 +6636,7 @@ window.FE_DATA = [
     "consensusScore": 37,
     "annaNote": "成长大多在40到45，没有一项突出，敌方阶段第一次战斗有一半几率先攻；会回援和传送，可以补飞行兵的位置，主攻、主扛都有更合适的人。迪托利希篇挖不到。",
     "tiers": {
-      "consensus": "C",
+      "anna": "C",
       "game8": "C",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -6386,7 +6646,7 @@ window.FE_DATA = [
       "hard_nobless": "B"
     },
     "tierLevels": {
-      "consensus": 4,
+      "anna": 4,
       "game8": 4,
       "gamewith": 4,
       "altema": 5,
@@ -6394,7 +6654,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 3,
       "hard_nobless": 3
-    }
+    },
+    "annaScore": 37,
+    "weightedScore": 41,
+    "weightedTier": "C",
+    "weightedLevel": 4,
+    "boardCount": 8
   },
   {
     "id": "chr-63",
@@ -6435,7 +6700,7 @@ window.FE_DATA = [
     ],
     "recruitText": "第1部通过招募（名声等级、支援等级、外传等条件）加入。",
     "cat": "multi",
-    "tier": "B",
+    "tier": "A",
     "recRoutes": [
       "赛奥朵拉",
       "蕾达",
@@ -6502,7 +6767,7 @@ window.FE_DATA = [
     "consensusScore": 54,
     "annaNote": "速度55，HP过半回避+10，35级起满血再+10，剑术A的阳炎击倒敌人后回避又+20，是少数真能靠躲站住的前排；HP、防守成长只有35和30，碰上剑兵、弓兵容易被打中。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "A",
       "gamewith": "Tier 2",
       "altema": "A",
@@ -6512,7 +6777,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 2,
       "gamewith": 1,
       "altema": 3,
@@ -6520,7 +6785,12 @@ window.FE_DATA = [
       "qiongyuan": 1,
       "enel": 3,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 54,
+    "weightedScore": 66,
+    "weightedTier": "A",
+    "weightedLevel": 2,
+    "boardCount": 8
   },
   {
     "id": "chr-64",
@@ -6559,7 +6829,7 @@ window.FE_DATA = [
     ],
     "recruitText": "隐藏角色：仅迪托利希篇 / 蕾达篇（需先让齐利科加入，齐利科只在这两篇）。第2部战斗中由齐利科给予内森最后一击，第2部4章加入。第2部加入时间较晚，可练级的章节不多。",
     "cat": "hidden",
-    "tier": "B",
+    "tier": "C",
     "recRoutes": [
       "迪托利希",
       "蕾达"
@@ -6617,7 +6887,7 @@ window.FE_DATA = [
     "consensusScore": 48,
     "annaNote": "力量、技巧60，先攻攻速+3、命中+10，重骑里打得又重又准；速度25、魔防15，第二部才加入，来不及补其他职业的精通。",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "C",
       "gamewith": "Tier 4",
       "altema": "B",
@@ -6627,7 +6897,7 @@ window.FE_DATA = [
       "hard_nobless": "C+"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 4,
       "gamewith": 4,
       "altema": 4,
@@ -6635,7 +6905,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 3,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 48,
+    "weightedScore": 47,
+    "weightedTier": "C",
+    "weightedLevel": 4,
+    "boardCount": 8
   },
   {
     "id": "chr-65",
@@ -6674,7 +6949,7 @@ window.FE_DATA = [
     ],
     "recruitText": "隐藏角色：仅迪托利希篇 / 蕾达篇。第1部第9～10章完成支线「亡妹的饰品」（交付紫色胸针×1），并于第2部2章「阿格里斯关的死斗」击败齐利科，第2部3章加入。",
     "cat": "hidden",
-    "tier": "B",
+    "tier": "A",
     "recRoutes": [
       "迪托利希",
       "蕾达"
@@ -6732,7 +7007,7 @@ window.FE_DATA = [
     "consensusScore": 58,
     "annaNote": "力量、技巧 50、速度 60，后手时攻速、回避再加，骑兵回避坦；第二部才加入",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "A",
       "gamewith": "Tier 2",
       "altema": "A",
@@ -6742,7 +7017,7 @@ window.FE_DATA = [
       "hard_nobless": "B"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 2,
       "gamewith": 1,
       "altema": 3,
@@ -6750,7 +7025,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 2,
       "hard_nobless": 3
-    }
+    },
+    "annaScore": 58,
+    "weightedScore": 66,
+    "weightedTier": "A",
+    "weightedLevel": 2,
+    "boardCount": 8
   },
   {
     "id": "chr-66",
@@ -6853,7 +7133,7 @@ window.FE_DATA = [
     "consensusScore": 42,
     "annaNote": "后手时命中 +20 的反击型重装；力量 40、速度 30，伤害低又容易被追击",
     "tiers": {
-      "consensus": "C",
+      "anna": "C",
       "game8": "C",
       "gamewith": "Tier 3",
       "altema": "B",
@@ -6863,7 +7143,7 @@ window.FE_DATA = [
       "hard_nobless": "C"
     },
     "tierLevels": {
-      "consensus": 4,
+      "anna": 4,
       "game8": 4,
       "gamewith": 3,
       "altema": 4,
@@ -6871,7 +7151,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 4,
       "hard_nobless": 4
-    }
+    },
+    "annaScore": 42,
+    "weightedScore": 45,
+    "weightedTier": "C",
+    "weightedLevel": 4,
+    "boardCount": 8
   },
   {
     "id": "chr-67",
@@ -6976,7 +7261,7 @@ window.FE_DATA = [
     "consensusScore": 62,
     "annaNote": "生命、速度55，技巧50，又快又耐打的弓手；转战车兵到45级速度约31、防守约36，是最合适的战车人选之一。敌人有异常状态时攻击+3、必杀+10；魔防成长只有15。",
     "tiers": {
-      "consensus": "A",
+      "anna": "A",
       "game8": "A",
       "gamewith": "Tier 2",
       "altema": "B",
@@ -6986,7 +7271,7 @@ window.FE_DATA = [
       "hard_nobless": "B+"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 2,
       "game8": 2,
       "gamewith": 1,
       "altema": 4,
@@ -6994,7 +7279,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 2,
       "hard_nobless": 2
-    }
+    },
+    "annaScore": 62,
+    "weightedScore": 62,
+    "weightedTier": "A",
+    "weightedLevel": 2,
+    "boardCount": 8
   },
   {
     "id": "chr-68",
@@ -7097,7 +7387,7 @@ window.FE_DATA = [
     "consensusScore": 55,
     "annaNote": "力量 50、装弓时力量 +3 的重弓手；速度 35 难追击，第一部第 7 章后才来",
     "tiers": {
-      "consensus": "B",
+      "anna": "B",
       "game8": "S",
       "gamewith": "Tier 3",
       "altema": "B",
@@ -7107,7 +7397,7 @@ window.FE_DATA = [
       "hard_nobless": "B"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 3,
       "game8": 1,
       "gamewith": 3,
       "altema": 4,
@@ -7115,7 +7405,12 @@ window.FE_DATA = [
       "qiongyuan": 2,
       "enel": 3,
       "hard_nobless": 3
-    }
+    },
+    "annaScore": 55,
+    "weightedScore": 59,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 8
   },
   {
     "id": "chr-69",
@@ -7154,7 +7449,7 @@ window.FE_DATA = [
     ],
     "recruitText": "第1部通过招募（名声等级、支援等级、外传等条件）加入。 贝特兰外传「布里吉特王的亲善赛」可达成其招募条件之一。",
     "cat": "single",
-    "tier": "D",
+    "tier": "C",
     "recRoutes": [
       "赛奥朵拉",
       "迪托利希",
@@ -7219,7 +7514,7 @@ window.FE_DATA = [
     "consensusScore": 20,
     "annaNote": "速度 60 的回避手，但 HP、力量只有 30，没闪掉就危险；要先打贝特兰外传",
     "tiers": {
-      "consensus": "D",
+      "anna": "D",
       "game8": "B",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -7229,7 +7524,7 @@ window.FE_DATA = [
       "hard_nobless": "D"
     },
     "tierLevels": {
-      "consensus": 5,
+      "anna": 5,
       "game8": 3,
       "gamewith": 4,
       "altema": 5,
@@ -7237,7 +7532,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 5,
       "hard_nobless": 5
-    }
+    },
+    "annaScore": 20,
+    "weightedScore": 36,
+    "weightedTier": "C",
+    "weightedLevel": 4,
+    "boardCount": 8
   },
   {
     "id": "chr-76",
@@ -7279,7 +7579,7 @@ window.FE_DATA = [
     ],
     "recruitText": "第3部剧情加入：第 2 部第 3 章要让亚丝望、塔霍尼雅都存活；第 3 部完成艾尔山地（与冥将汉诺之战）后回到帝都鞑古席翁时加入（据神攻略 wiki；站内原记第 5 区分）。",
     "cat": "hidden",
-    "tier": "D",
+    "tier": "C",
     "recRoutes": [],
     "primary": "第3部5区分",
     "costType": "隐藏(存活)",
@@ -7336,7 +7636,7 @@ window.FE_DATA = [
     "consensusScore": 20,
     "annaNote": "装弓命中 +20、技巧 50，命中可靠；第三部第 5 区分才加入，几乎没时间培养",
     "tiers": {
-      "consensus": "D",
+      "anna": "D",
       "game8": "C",
       "gamewith": "Tier 3",
       "altema": "B",
@@ -7346,7 +7646,7 @@ window.FE_DATA = [
       "hard_nobless": "D"
     },
     "tierLevels": {
-      "consensus": 5,
+      "anna": 5,
       "game8": 4,
       "gamewith": 3,
       "altema": 4,
@@ -7354,7 +7654,12 @@ window.FE_DATA = [
       "qiongyuan": 3,
       "enel": 5,
       "hard_nobless": 5
-    }
+    },
+    "annaScore": 20,
+    "weightedScore": 36,
+    "weightedTier": "C",
+    "weightedLevel": 4,
+    "boardCount": 8
   },
   {
     "id": "chr-77",
@@ -7450,7 +7755,7 @@ window.FE_DATA = [
     "consensusScore": 20,
     "annaNote": "HP 65、力量 50，手甲战技 15% 无视攻速追击；第三部第 5 区分才来，职业也不能换",
     "tiers": {
-      "consensus": "D",
+      "anna": "D",
       "game8": "D",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -7460,7 +7765,7 @@ window.FE_DATA = [
       "hard_nobless": "D"
     },
     "tierLevels": {
-      "consensus": 5,
+      "anna": 5,
       "game8": 5,
       "gamewith": 4,
       "altema": 5,
@@ -7468,7 +7773,12 @@ window.FE_DATA = [
       "qiongyuan": 5,
       "enel": 5,
       "hard_nobless": 5
-    }
+    },
+    "annaScore": 20,
+    "weightedScore": 25,
+    "weightedTier": "D",
+    "weightedLevel": 5,
+    "boardCount": 7
   },
   {
     "id": "chr-78",
@@ -7563,7 +7873,7 @@ window.FE_DATA = [
     "consensusScore": 12,
     "annaNote": "每战后按防守概率防守 +1（最多 +10），越打越硬；职业固定为卫士，第三部最后才来",
     "tiers": {
-      "consensus": "D",
+      "anna": "D",
       "game8": "D",
       "gamewith": "Tier 4",
       "altema": "C",
@@ -7573,7 +7883,7 @@ window.FE_DATA = [
       "hard_nobless": "D"
     },
     "tierLevels": {
-      "consensus": 5,
+      "anna": 5,
       "game8": 5,
       "gamewith": 4,
       "altema": 5,
@@ -7581,7 +7891,12 @@ window.FE_DATA = [
       "qiongyuan": 5,
       "enel": 5,
       "hard_nobless": 5
-    }
+    },
+    "annaScore": 12,
+    "weightedScore": 25,
+    "weightedTier": "D",
+    "weightedLevel": 5,
+    "boardCount": 7
   },
   {
     "id": "chr-79",
@@ -7613,7 +7928,7 @@ window.FE_DATA = [
     "recClasses": [],
     "recruitText": "扩充票（DLC）第 2 弹：第3部救世篇完成支线「母亲的发饰」（暂译，原名「かあさまの髪飾り」）后加入。接取前提：通关凯伊篇后出现的支线「盛托利翁的救援请求」，以及复兴欧若拉神殿（本殿）后在帝都发生的支线「欧若拉的请求」。初始持有银枪。神位同伴不会升级，没有成长率。据天馬騎士団（2026-12-16，DLC 配信当天，资料仍在补充）。",
     "cat": "hidden",
-    "tier": "A",
+    "tier": "S",
     "recRoutes": [],
     "primary": "第3部DLC",
     "costType": "DLC神位",
@@ -7670,7 +7985,7 @@ window.FE_DATA = [
     "consensusScore": null,
     "annaNote": "DLC第2弹神位枪手，对冥魔防+5+天刻白沙消耗减半（GameWith Tier 2）",
     "tiers": {
-      "consensus": "A",
+      "anna": "—",
       "game8": "—",
       "gamewith": "Tier 2",
       "altema": "—",
@@ -7680,7 +7995,7 @@ window.FE_DATA = [
       "hard_nobless": "—"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 5,
       "game8": 5,
       "gamewith": 1,
       "altema": 5,
@@ -7688,7 +8003,12 @@ window.FE_DATA = [
       "qiongyuan": 5,
       "enel": 5,
       "hard_nobless": 5
-    }
+    },
+    "annaScore": null,
+    "weightedScore": 76,
+    "weightedTier": "S",
+    "weightedLevel": 1,
+    "boardCount": 1
   },
   {
     "id": "chr-80",
@@ -7719,7 +8039,7 @@ window.FE_DATA = [
     "recClasses": [],
     "recruitText": "扩充票（DLC）第 2 弹：第3部救世篇完成支线「魔道实验的善后」（暂译，原名「魔道実験の後始末」）后加入。接取前提：复兴史米尔诺斯神殿（本殿）后完成支线「史米尔诺斯的请求」。加入时即可使用表中全部魔法。神位同伴不会升级，没有成长率。据天馬騎士団（2026-12-16，DLC 配信当天，资料仍在补充）。",
     "cat": "hidden",
-    "tier": "S",
+    "tier": "SS",
     "recRoutes": [],
     "primary": "第3部DLC",
     "costType": "DLC神位",
@@ -7776,7 +8096,7 @@ window.FE_DATA = [
     "consensusScore": null,
     "annaNote": "DLC第2弹神位法师，加入即全魔法+50%不耗次数（GameWith Tier 1）",
     "tiers": {
-      "consensus": "S",
+      "anna": "—",
       "game8": "—",
       "gamewith": "Tier 1",
       "altema": "—",
@@ -7786,7 +8106,7 @@ window.FE_DATA = [
       "hard_nobless": "—"
     },
     "tierLevels": {
-      "consensus": 1,
+      "anna": 5,
       "game8": 5,
       "gamewith": 0,
       "altema": 5,
@@ -7794,7 +8114,12 @@ window.FE_DATA = [
       "qiongyuan": 5,
       "enel": 5,
       "hard_nobless": 5
-    }
+    },
+    "annaScore": null,
+    "weightedScore": 88,
+    "weightedTier": "SS",
+    "weightedLevel": 0,
+    "boardCount": 1
   },
   {
     "id": "chr-81",
@@ -7824,7 +8149,7 @@ window.FE_DATA = [
     "recClasses": [],
     "recruitText": "扩充票（DLC）第 2 弹：第3部救世篇完成支线「无法对人言说的心意」（暂译，原名「誰にも言えぬ想い」）后加入。接取前提：复兴茱拉神殿（本殿）后完成支线「茱拉的请求」。加入时即可使用表中全部魔法。神位同伴不会升级，没有成长率。据天馬騎士団（2026-12-16，DLC 配信当天，资料仍在补充）。",
     "cat": "hidden",
-    "tier": "A",
+    "tier": "S",
     "recRoutes": [],
     "primary": "第3部DLC",
     "costType": "DLC神位",
@@ -7881,7 +8206,7 @@ window.FE_DATA = [
     "consensusScore": null,
     "annaNote": "DLC第2弹神位辅助，相邻友军防+5/必杀回避+20+全魔法",
     "tiers": {
-      "consensus": "A",
+      "anna": "—",
       "game8": "—",
       "gamewith": "Tier 2",
       "altema": "—",
@@ -7891,7 +8216,7 @@ window.FE_DATA = [
       "hard_nobless": "—"
     },
     "tierLevels": {
-      "consensus": 2,
+      "anna": 5,
       "game8": 5,
       "gamewith": 1,
       "altema": 5,
@@ -7899,7 +8224,12 @@ window.FE_DATA = [
       "qiongyuan": 5,
       "enel": 5,
       "hard_nobless": 5
-    }
+    },
+    "annaScore": null,
+    "weightedScore": 76,
+    "weightedTier": "S",
+    "weightedLevel": 1,
+    "boardCount": 1
   },
   {
     "id": "chr-82",
@@ -7994,7 +8324,7 @@ window.FE_DATA = [
     "consensusScore": null,
     "annaNote": "Ver.1.2.0免费更新同伴，幸50+战象兵猛击+1+无明之天冠",
     "tiers": {
-      "consensus": "B",
+      "anna": "—",
       "game8": "—",
       "gamewith": "Tier 3",
       "altema": "—",
@@ -8004,7 +8334,7 @@ window.FE_DATA = [
       "hard_nobless": "—"
     },
     "tierLevels": {
-      "consensus": 3,
+      "anna": 5,
       "game8": 5,
       "gamewith": 3,
       "altema": 5,
@@ -8012,7 +8342,12 @@ window.FE_DATA = [
       "qiongyuan": 5,
       "enel": 5,
       "hard_nobless": 5
-    }
+    },
+    "annaScore": null,
+    "weightedScore": 55,
+    "weightedTier": "B",
+    "weightedLevel": 3,
+    "boardCount": 1
   }
 ];
 
