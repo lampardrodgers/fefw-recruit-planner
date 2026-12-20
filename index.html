@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《火焰纹章：万缕千丝》四线全角色招募规划手账（官中全头像版）</title>
+  <style>
+    :root {
+      --bg: #f6f2e9;
+      --bg-elev: #fffdf9;
+      --bg-subtle: #efe8da;
+      --bg-hover: #f3ecde;
+      --border: #dfd5c1;
+      --border-strong: #c8b898;
+      --text: #22201d;
+      --text-muted: #655e53;
+      --gold: #a67c2e;
+      --gold-soft: #f5ebd2;
+      --cai: #257350;
+      --cai-bg: #e6f4ed;
+      --dietrich: #9e2a3b;
+      --dietrich-bg: #fae9ec;
+      --theodora: #265699;
+      --theodora-bg: #e7effa;
+      --leda: #7a3580;
+      --leda-bg: #f5eaf6;
+      --danger: #b92b27;
+      --danger-bg: #fdecec;
+      --ok: #1f7a4c;
+      --ok-bg: #e6f6ee;
+      --shadow: 0 4px 16px rgba(45, 35, 18, 0.07);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #12141a;
+      --bg-elev: #1a1d26;
+      --bg-subtle: #232734;
+      --bg-hover: #282d3d;
+      --border: #313749;
+      --border-strong: #49526b;
+      --text: #ece7dc;
+      --text-muted: #a29d93;
+      --gold: #d9b061;
+      --gold-soft: rgba(217, 176, 97, 0.16);
+      --cai: #4cc28c;
+      --cai-bg: rgba(76, 194, 140, 0.15);
+      --dietrich: #e86b7d;
+      --dietrich-bg: rgba(232, 107, 125, 0.15);
+      --theodora: #6ba4f5;
+      --theodora-bg: rgba(107, 164, 245, 0.15);
+      --leda: #ce82d6;
+      --leda-bg: rgba(206, 130, 214, 0.15);
+      --danger: #f26c68;
+      --danger-bg: rgba(242, 108, 104, 0.14);
+      --ok: #4cc28c;
+      --ok-bg: rgba(76, 194, 140, 0.14);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #241e19 0%, #332720 48%, #1e2433 100%);
+      color: #f8f1e3;
+      padding: 28px 24px 22px;
+      border-bottom: 3px solid #c59a4b;
+      position: relative;
+    }
+    .hero-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #f5d896;
+    }
+    .hero-sub {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: #d7ccb8;
+      max-width: 820px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid rgba(245, 216, 150, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8f1e3;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-weight: 600;
+    }
+    .btn:hover { background: rgba(245, 216, 150, 0.22); }
+    .btn-gold {
+      background: #c59a4b;
+      color: #1b150d;
+      border-color: #d9b061;
+    }
+    .btn-gold:hover { background: #d6ad5e; }
+    .btn-light {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+    }
+    .btn-light:hover { background: var(--bg-subtle); }
+
+    /* Stats Dashboard */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #cfc4b0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: #fff8ea;
+    }
+    .stat-sub {
+      font-size: 11.5px;
+      color: #bfb39d;
+      margin-top: 2px;
+    }
+    .progress-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+      margin-top: 7px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d9b061, #f3d792);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .nav-tabs {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 18px 60px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin: 26px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    .sec-head:first-child { margin-top: 4px; }
+    .sec-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Callout banner */
+    .callout {
+      background: var(--gold-soft);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--gold);
+      border-radius: 11px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+    }
+    .callout strong { color: var(--text); }
+    .callout ul { margin: 6px 0 0; padding-left: 18px; }
+    .callout li { margin: 3px 0; }
+
+    /* Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .char-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      position: relative;
+    }
+    .char-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+    .char-card.all-done {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 1px var(--ok) inset, var(--shadow);
+    }
+    .card-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      cursor: pointer;
+    }
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      object-fit: cover;
+      object-position: top center;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .avatar-sm {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      object-fit: cover;
+      object-position: top center;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .card-meta { flex: 1; min-width: 0; }
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .char-name {
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    .b-t0 { background: #c9322c; color: #fff; }
+    .b-t05 { background: #d46b17; color: #fff; }
+    .b-t1 { background: #b5841d; color: #fff; }
+    .b-t15 { background: #36739c; color: #fff; }
+    .b-t2 { background: #5a6d7d; color: #fff; }
+    .b-norm { background: var(--bg-subtle); color: var(--text-muted); }
+    .b-cost { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border-strong); }
+    .b-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(185,43,39,0.25); }
+    .b-ok { background: var(--ok-bg); color: var(--ok); }
+
+    .sub-info {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .card-reason {
+      font-size: 12.5px;
+      color: var(--text);
+      background: var(--bg-subtle);
+      padding: 8px 10px;
+      border-radius: 9px;
+      line-height: 1.5;
+    }
+
+    /* 4-Route Pills inside Card */
+    .route-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .r-pill {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 4px;
+      text-align: center;
+      font-size: 11px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s;
+      background: var(--bg-elev);
+      position: relative;
+    }
+    .r-pill:hover { border-color: var(--gold); }
+    .r-pill .r-name { font-weight: 800; display: block; font-size: 11px; }
+    .r-pill .r-cond { display: block; font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
+    .r-pill.rec-cai { border-color: var(--cai); background: var(--cai-bg); }
+    .r-pill.rec-cai .r-name { color: var(--cai); }
+    .r-pill.rec-dietrich { border-color: var(--dietrich); background: var(--dietrich-bg); }
+    .r-pill.rec-dietrich .r-name { color: var(--dietrich); }
+    .r-pill.rec-theodora { border-color: var(--theodora); background: var(--theodora-bg); }
+    .r-pill.rec-theodora .r-name { color: var(--theodora); }
+    .r-pill.rec-leda { border-color: var(--leda); background: var(--leda-bg); }
+    .r-pill.rec-leda .r-name { color: var(--leda); }
+    .r-pill.is-no {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: var(--bg-subtle);
+    }
+    .r-pill.checked {
+      outline: 2px solid var(--ok);
+      outline-offset: -2px;
+    }
+    .r-pill.checked::after {
+      content: "✓";
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ok);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Route Switcher */
+    .route-switcher {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .route-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .route-btn:hover { transform: translateY(-1px); }
+    .route-btn.active[data-r="凯伊"] { border-color: var(--cai); background: var(--cai-bg); }
+    .route-btn.active[data-r="迪托利希"] { border-color: var(--dietrich); background: var(--dietrich-bg); }
+    .route-btn.active[data-r="赛奥朵拉"] { border-color: var(--theodora); background: var(--theodora-bg); }
+    .route-btn.active[data-r="蕾达"] { border-color: var(--leda); background: var(--leda-bg); }
+    .route-btn img {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid var(--border-strong);
+    }
+    .route-btn .rb-title { font-size: 15.5px; font-weight: 800; }
+    .route-btn .rb-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Route summary box */
+    .route-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .summary-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .summary-box h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .summary-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+    .summary-box li { margin: 4px 0; }
+
+    /* Filters bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .filter-bar input[type="search"],
+    .filter-bar select {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .filter-bar input[type="search"] { min-width: 210px; flex: 1; }
+    .filter-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+      font-size: 12.5px;
+    }
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      font-size: 12.5px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    tr:hover td { background: var(--bg-hover); }
+    .td-char {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      min-width: 155px;
+    }
+    .cell-route {
+      border-radius: 8px;
+      padding: 6px 8px;
+      border: 1px solid transparent;
+      min-width: 170px;
+    }
+    .cell-rec {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .cell-no {
+      color: var(--text-muted);
+      opacity: 0.55;
+      font-style: italic;
+    }
+    .cell-hard {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 3px 6px;
+      border-radius: 5px;
+    }
+    .cell-cond {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .mini-chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      font-size: 11px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ok);
+    }
+
+    /* Hoarding & Tips layout */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .tip-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .tip-card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 7px;
+    }
+    .tip-table {
+      width: 100%;
+      min-width: 0;
+      font-size: 12.5px;
+    }
+    .tip-table th, .tip-table td { padding: 7px 8px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 18, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+      backdrop-filter: blur(3px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .modal-header {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: top center;
+      border: 2.5px solid var(--gold);
+      background: var(--bg-subtle);
+    }
+    .growth-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .g-item {
+      background: var(--bg-subtle);
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .g-bar {
+      height: 5px;
+      background: var(--border);
+      border-radius: 99px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+    .g-bar span {
+      display: block;
+      height: 100%;
+      background: var(--gold);
+      border-radius: 99px;
+    }
+
+    .card-item-tip {
+      font-size: 11.5px;
+      background: var(--ok-bg);
+      color: var(--text);
+      border: 1px solid rgba(31, 122, 76, 0.28);
+      border-radius: 8px;
+      padding: 6px 9px;
+      line-height: 1.45;
+    }
+    .card-item-tip strong { color: var(--ok); }
+    .item-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .item-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-card.not-in-plan { opacity: 0.85; border-style: dashed; }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .item-title { font-size: 15.5px; font-weight: 800; }
+    .item-avatars { display: flex; gap: 5px; flex-shrink: 0; }
+    .item-avatars img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      object-position: top center;
+      border: 1.5px solid var(--gold);
+      cursor: pointer;
+    }
+    .item-row {
+      font-size: 12.5px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      line-height: 1.5;
+    }
+    .item-easy {
+      background: var(--ok-bg);
+      border-left: 3px solid var(--ok);
+    }
+    .item-reg {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--border-strong);
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 20px 14px; }
+      .card-grid, .item-guide-grid { grid-template-columns: 1fr; }
+      .route-pills { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <h1>《火焰纹章：万缕千丝》四线全角色招募规划手账</h1>
+          <p class="hero-sub">
+            官方简体中文译名全核对 · 全部 67 位角色高清头像 · 面向「吃饭重启章节刷满支援 Lv」玩法的省钱/避坑/强角多线最优方案（含 Ver.1.2.0 与 DLC 全员）
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-gold" id="btnApplyPreset" title="将本规划推荐的招募方案一键勾选预览">一键套用推荐方案</button>
+          <button class="btn" id="btnClearChecks" title="清空当前所有已招募勾选">清空勾选</button>
+          <button class="btn" id="btnTheme">🌙 切换夜览</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="statsDashboard"></div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="plan">🎯 战略分层总规划</button>
+      <button class="tab-btn" data-tab="routes">🗺️ 按四条路线执行清单</button>
+      <button class="tab-btn" data-tab="matrix">📊 全角色四线对比总表</button>
+      <button class="tab-btn" data-tab="hoard">🎒 物品获取攻略 & 避坑宝典</button>
+      <button class="tab-btn" data-tab="hidden">✨ 隐藏 / 2~3部 / DLC 图鉴 (17人)</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: Strategic Plan -->
+    <section id="panel-plan" class="panel active">
+      <div class="callout">
+        <strong>核心思路（为什么这样分配最省钱、最不折磨且战力拉满？）：</strong>
+        <ul>
+          <li><strong>评级口径说明</strong>：彩色徽章（<strong>T0～普通</strong>）严格按<strong>纯实战能力</strong>评定（综合面板总成长、核心属性、个人特技、版本兵种契合度及 GameWith / Game8 / 中文高难评测）；金色标签单独标示<strong>招募成本与易度</strong>，两者互不混淆。</li>
+          <li><strong>支援 Lv 零瓶颈</strong>：既然通过吃饭重启章节刷满全员支援，下面所有<strong>零消耗/纯问答/砍价 10G</strong>角色全部建议四线顺手白嫖，名声到了直接点。</li>
+          <li><strong>早挖防压级</strong>：未挖角角色自动升级吃不到优质职业补正，拖到名声 9～10 再挖会变弱，所以<strong>强力多线核心优先挑名声 2～7 的路线早挖</strong>（如赛奥朵拉篇名 5 挖西洛可、名 5 挖罗蕾塔、凯/赛名 6 挖哪吒与妮涅）。</li>
+          <li><strong>两大隐藏资源天坑已绕开</strong>：① <strong>凯伊篇没有沙影堡垒刷巨人</strong>，所以需要「巨大肉×3」的<strong>哥莱亚斯</strong>锁死给迪托利希篇（名 6）；② <strong>凯伊篇地图采不到椰枣</strong>，需要「椰枣×10」的<strong>哈尔温</strong>改由赛奥朵拉篇（名 7）去西部沙漠直接买/采！</li>
+          <li><strong>直接点击卡片底部的四条路线格子</strong>即可标记「已招募」（自动本地保存），<strong>点击角色头像/姓名</strong>可查看完整成长率、个人特技与四线详情。</li>
+        </ul>
+      </div>
+      <div id="planContent"></div>
+    </section>
+
+    <!-- TAB 2: By Route -->
+    <section id="panel-routes" class="panel">
+      <div class="route-switcher" id="routeSwitcher"></div>
+      <div id="routeDetail"></div>
+    </section>
+
+    <!-- TAB 3: Full Matrix -->
+    <section id="panel-matrix" class="panel">
+      <div class="filter-bar">
+        <input type="search" id="matrixSearch" placeholder="搜索角色官中名、道具、外传、技能..." />
+        <select id="matrixCat">
+          <option value="all">全部分层</option>
+          <option value="free4">四线零成本白嫖</option>
+          <option value="multi">强力多线核心</option>
+          <option value="home">四大本家免费</option>
+          <option value="single">路线限定 & 单线承包</option>
+          <option value="lord">四线主角</option>
+        </select>
+        <select id="matrixTier">
+          <option value="all">全部强度</option>
+          <option value="T0">T0</option>
+          <option value="T0.5">T0.5</option>
+          <option value="T1">T1</option>
+          <option value="T1.5">T1.5</option>
+          <option value="T2">T2</option>
+          <option value="普通">普通</option>
+        </select>
+        <label class="filter-check">
+          <input type="checkbox" id="matrixUncollected" />
+          仅看四线尚未收集（0次）
+        </label>
+        <span id="matrixCount" style="font-size:12.5px;color:var(--text-muted);margin-left:auto;"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>角色（官中）</th>
+              <th>规划定位</th>
+              <th style="color:var(--cai)">凯伊篇（利贝拉之风）</th>
+              <th style="color:var(--dietrich)">迪托利希篇（拉弥努家族）</th>
+              <th style="color:var(--theodora)">赛奥朵拉篇（墨伽拉之灯）</th>
+              <th style="color:var(--leda)">蕾达篇（蔷薇风暴）</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: Hoarding & Item Acquisition & Pitfalls -->
+    <section id="panel-hoard" class="panel">
+      <div class="sec-head" style="margin-top:4px;">
+        <h2 class="sec-title">📦 全 14 种招募/支线物品获取大全（最容易 vs 常规途径）</h2>
+        <p class="sec-desc">点击卡片右上角角色头像可直接查看该角色完整四线招募条件</p>
+      </div>
+      <div class="filter-bar">
+        <input type="search" id="itemSearch" placeholder="搜索物品名、地点、角色名（如：辉光鱼、沙影堡垒、拜纳绿洲、妮涅）..." />
+        <label class="filter-check">
+          <input type="checkbox" id="itemOnlyPlan" />
+          仅看本规划需要准备的物品（10种）
+        </label>
+        <span id="itemCount" style="font-size:12.5px;color:var(--text-muted);margin-left:auto;"></span>
+      </div>
+      <div class="item-guide-grid" id="itemGuideGrid"></div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">🧭 精简囤货总表 & 避坑 / 赚钱宝典</h2>
+        <p class="sec-desc">按本四线最优规划汇总的总需份数、可直接跳过的高价坑货、以及四线印钞机</p>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h3>🎒 按本规划「全四线必留物资精简清单」</h3>
+          <table class="tip-table">
+            <thead>
+              <tr><th>物资 / 费用</th><th>总需份数</th><th>用在哪条线给谁</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>辉光鱼</strong></td><td>共 4 条（每线 1 条）</td><td>四线全招 <strong>妮涅（猫神官）</strong>（凯6/赛6/迪8/蕾8）</td></tr>
+              <tr><td><strong>沙虫肉</strong></td><td>共 6 份（两线各 3）</td><td>凯伊篇(名6) + 赛奥朵拉篇(名6) 招 <strong>哪吒</strong></td></tr>
+              <tr><td><strong>铁剑</strong></td><td>共 9 把（三线各 3）</td><td>赛(名5) + 蕾(名5) + 凯(名7) 招 <strong>罗蕾塔</strong>（商店可买）</td></tr>
+              <tr><td><strong>圣水</strong></td><td>共 6 瓶（两线各 3）</td><td>迪(名4) + 蕾(名4) 招 <strong>奇洛伊卡</strong>（避开凯/赛8瓶坑）</td></tr>
+              <tr><td><strong>巨大肉</strong></td><td>仅 3 份</td><td><strong>迪托利希篇(名6)</strong> 招 <strong>哥莱亚斯</strong>（刷沙影堡垒巨人）</td></tr>
+              <tr><td><strong>椰枣</strong></td><td>仅 10 个</td><td><strong>赛奥朵拉篇(名7)</strong> 招 <strong>哈尔温</strong>（西部沙漠/拜纳绿洲）</td></tr>
+              <tr><td><strong>柯夏鲁雀鳝</strong></td><td>仅 2 条</td><td><strong>赛奥朵拉篇(名5)</strong> 招 <strong>大刀</strong></td></tr>
+              <tr><td><strong>青铜斧</strong></td><td>仅 2 把</td><td><strong>迪托利希篇(名5)</strong> 招 <strong>努蒂奴</strong>（便宜）</td></tr>
+              <tr><td><strong>铁弓</strong></td><td>仅 3 把</td><td><strong>凯伊篇(名6)</strong> 招 <strong>努佐</strong></td></tr>
+              <tr><td><strong>紫色胸针</strong></td><td>1 个</td><td>迪/蕾篇 9~10 章支线「亡妹的饰品」（解锁 <strong>齐利科 + 内森</strong>）</td></tr>
+              <tr><td><strong>金币硬支出</strong></td><td>共 15,340G</td><td>赛线丹提 8000G + 蕾线易尼奥尼 3000G / 绯亚娜 3000G / 嘉丝敏 500G + 迪线伊欧 800G + 札可捏 10G×4</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tip-card">
+          <h3>🗑️ 完全不用囤的「冤大头物资」（省大钱！）</h3>
+          <table class="tip-table">
+            <thead>
+              <tr><th>坑货物资 / 高价</th><th>原本给谁</th><th>本规划怎么省掉</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="badge b-danger">铁枪 ×5</span></td><td>莱桑达（外线）</td><td><strong>赛奥朵拉篇 4 章免费剧情加入</strong>，外三线跳过</td></tr>
+              <tr><td><span class="badge b-danger">铁斧 ×3</span></td><td>努蒂奴（赛/蕾）</td><td>改在 <strong>迪托利希篇</strong> 交便宜的青铜斧×2</td></tr>
+              <tr><td><span class="badge b-danger">佳兰 ×3</span></td><td>穆（外线）</td><td><strong>蕾达篇 1 章免费剧情加入</strong>，外三线跳过</td></tr>
+              <tr><td><span class="badge b-danger">5000G（莉利安）</span></td><td>莉利安（外线）</td><td><strong>赛奥朵拉篇 4 章免费加入</strong>，立省 5000G</td></tr>
+              <tr><td><span class="badge b-danger">3000G（米迦艾拉/媞雅拉）</span></td><td>米迦艾拉 / 媞雅拉</td><td>各自在 <strong>迪托利希篇 / 凯伊篇</strong> 免费加入</td></tr>
+              <tr><td><span class="badge b-danger">圣水 ×8</span></td><td>奇洛伊卡（凯/赛）</td><td>改在 <strong>迪/蕾两线</strong> 只要圣水×3</td></tr>
+              <tr><td><span class="badge b-danger">凯伊篇硬刷巨大肉/椰枣</span></td><td>哥莱亚斯 / 哈尔温</td><td>凯伊篇无沙影堡垒且无椰枣点，改放迪/赛线轻松解决</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tip-card">
+          <h3>💰 四条路线专属「印钞机」与赚钱思路</h3>
+          <ul style="font-size:13px;padding-left:18px;margin:0;">
+            <li style="margin:6px 0;"><strong>外传优先清</strong>：主线后半段解锁的各角色外传，单次通关往往奖励数万金币，是全游戏最痛快的钱袋子。</li>
+            <li style="margin:6px 0;"><strong>凯伊篇</strong>：多接「人助」委托加名声；进帝都下水道刷鼠妇掉落「虫真珠」（单个 300G）。</li>
+            <li style="margin:6px 0;"><strong>迪托利希篇</strong>：多清世界地图遭遇战，优先击杀黄金米米与鼠妇换高价变卖素材。</li>
+            <li style="margin:6px 0;"><strong>赛奥朵拉篇</strong>：富裕区接「战备增强」委托上交物资换巨款，同时派军团兵自动探索搜刮变卖——<strong>四线最不缺钱，所以 8000G 的丹提放这里</strong>！</li>
+            <li style="margin:6px 0;"><strong>蕾达篇</strong>：酒馆接「酒馆兴行 / 地方兴行」委托交指定素材换大钱，轻松覆盖易尼奥尼(3000G)+绯亚娜(3000G)+嘉丝敏(500G)。</li>
+          </ul>
+        </div>
+
+        <div class="tip-card">
+          <h3>⚠️ 不可挽回要素 & 第三部机制必读</h3>
+          <ul style="font-size:13px;padding-left:18px;margin:0;">
+            <li style="margin:6px 0;"><strong>第 1 部第 12 章硬截止</strong>：进入第 2 部（战争篇）后无法再挖角。且<strong>莉利安、莱桑达在迪托利希篇第 12 章不在</strong>（最晚 11 章挖）。</li>
+            <li style="margin:6px 0;"><strong>盖茨唯一窗口（仅迪托利希篇）</strong>：必须在 <strong>9 月 17 日</strong>完成「贝特兰外传」，第 11 章主线打赢贝特兰后，第 12 章才能挖到盖茨。</li>
+            <li style="margin:6px 0;"><strong>必清四大外传 + 安娜外传</strong>：贝特兰、谭利穆恩、欧露赫露、爱娜特莉亚的外传不仅解锁第 3 部 4 位强力队长，也是乌修拉/迪雅各/沙兰/佩佩/盖茨的挖角前提；Ver.1.2.0 别忘了打安娜外传「金色的秘密」。</li>
+            <li style="margin:6px 0;"><strong>二选一支线提醒（第 8 章起）</strong>：从第 3 位主角起会出现二选一支线「未送达的密信 / 为了帝国的安全」，强烈建议先选<strong>「未送达的密信」</strong>拿全游戏唯一<strong>阳炎的勋章</strong>（剑/弓命中保底 5 伤）。</li>
+            <li style="margin:6px 0;"><strong>因果融合与同线自动统合</strong>：跨路线合并强角需消耗限量的<strong>因果碎片</strong>；但<strong>同一主角重玩并再通第 2 部</strong>时，所有能力与技能会<strong>免费自动取最高值合并</strong>。另外，各线首次通第 2 部时的武器/坐骑/军团兵会锁定进因缘圣柜，首次通二部前尽量备好装备。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Hidden / Part 2-3 / DLC -->
+    <section id="panel-hidden" class="panel">
+      <div class="callout">
+        <strong>全 67 位角色补齐（非第 1 部常规挖角角色）：</strong>包含救世主、序幕二人、第 1 部外传解锁的第 3 部四大队长、第 2 部迪/蕾线隐藏二人组（齐利科+内森）、第 3 部存活加入三人、免费更新角色（安娜）及 DLC 第 2 弹三位神位同伴。点击卡片右下角即可勾选已解锁！
+      </div>
+      <div class="card-grid" id="hiddenGrid"></div>
+    </section>
+  </main>
+
+  <!-- Character Detail Modal -->
+  <div class="modal-backdrop" id="charModal">
+    <div class="modal" id="charModalBody"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const ROUTES = ["凯伊", "迪托利希", "赛奥朵拉", "蕾达"];
+    const ROUTE_META = {
+      "凯伊": {
+        clan: "利贝拉之风",
+        lordId: "chr-4",
+        colorClass: "rec-cai",
+        cssVar: "var(--cai)",
+        goldEst: "10G（仅札可捏）",
+        items: [
+          "辉光鱼 ×1（妮涅）→ 最易：布隆提斯湖探索采集",
+          "沙虫肉 ×3（哪吒）→ 最易：基拉之村商店买(300G×3) / 异教徒洞窟",
+          "铁剑 ×3（罗蕾塔）→ 最易：帝都武器店买(1500G) / 商会姬金鱼草×6换",
+          "铁弓 ×3（努佐）→ 最易：帝都/利贝拉村买(1500G) / 卡尔门塔站商人960G / 商会菱花×6换"
+        ],
+        quests: ["西提司的要求（名6）", "四大必打外传（贝特兰/谭利穆恩/欧露赫露/爱娜特莉亚）", "安娜外传「金色的秘密」"],
+        pitfalls: [
+          "凯伊篇【没有沙影堡垒】刷巨人，绝对别在这线挖哥莱亚斯（巨大肉×3）！",
+          "凯伊篇【地图采不到椰枣】，哈尔温（椰枣×10）留给赛奥朵拉篇直接买，别在这线SL蔬菜箱！",
+          "奇洛伊卡在凯伊篇要圣水×8，直接跳过（留给迪/蕾线只要×3）。",
+          "丹提(名10/8000G)、易尼奥尼(6000G)、嘉丝敏(2000G)全部跳过，省下巨款！"
+        ]
+      },
+      "迪托利希": {
+        clan: "拉弥努家族",
+        lordId: "chr-5",
+        colorClass: "rec-dietrich",
+        cssVar: "var(--dietrich)",
+        goldEst: "810G（伊欧800G + 札可捏10G）",
+        items: [
+          "辉光鱼 ×1（妮涅）→ 最易：布隆提斯湖探索采集",
+          "圣水 ×3（奇洛伊卡）→ 最易：欧西利斯村(库存正好3) / 帝都道具店(500G)",
+          "巨大肉 ×3（哥莱亚斯）→ 最易：西部沙漠迷宫【沙影堡垒】打巨人稳定掉",
+          "青铜斧 ×2（努蒂奴）→ 最易：帝都/据点武器店买(500G×2)",
+          "紫色胸针 ×1（齐利科+内森）→ 9~10章接「亡妹的饰品」去亚库席翁溪谷打盗贼团掉"
+        ],
+        quests: [
+          "【必做！】9月17日贝特兰外传 → 11章主线击败贝特兰 → 12章挖【全游唯一限定：盖茨】",
+          "谭利穆恩外传 → 挖乌修拉（名7，全答「是」）",
+          "杰斯塔的要求1～3（名6最早，顺路打遭遇战）",
+          "奥琳琵娅的要求1～3（名6最早，可选双线强法融合）",
+          "9~10章支线「亡妹的饰品」→ 2部2章击败齐利科 → 2部用齐利科击杀内森"
+        ],
+        pitfalls: [
+          "全线最省钱的承包线之一：伊欧仅800G（省3200G）、努蒂奴只要青铜斧×2、奇洛伊卡只要圣水×3！",
+          "哪吒(名10)、罗蕾塔(名9)、丹提(8000G)、嘉丝敏(5000G)、易尼奥尼(6000G)全部跳过！",
+          "迪托利希篇第12章莉利安和莱桑达会离场，不过本方案这两位已在赛奥朵拉篇免费入队，完全不用管。"
+        ]
+      },
+      "赛奥朵拉": {
+        clan: "墨伽拉之灯",
+        lordId: "chr-6",
+        colorClass: "rec-theodora",
+        cssVar: "var(--theodora)",
+        goldEst: "8,010G（丹提8000G + 札可捏10G）",
+        items: [
+          "辉光鱼 ×1（妮涅）→ 最易：布隆提斯湖探索采集",
+          "沙虫肉 ×3（哪吒）→ 最易：基拉之村商店买(300G×3) / 异教徒洞窟",
+          "铁剑 ×3（罗蕾塔）→ 最易：帝都武器店买(1500G) / 商会姬金鱼草×6换",
+          "椰枣 ×10（哈尔温）→ 最易：【拜纳绿洲】商店一次买齐(30G×10=300G) / 西部沙漠采",
+          "柯夏鲁雀鳝 ×2（大刀）→ 最易：柯夏鲁湖 / 阿尔西内乌斯大桥 / 佐托湖探索采集"
+        ],
+        quests: [
+          "【超值必做！】西洛可的要求（名5极早挖T0全能西洛可，与蕾达篇双线融合！）",
+          "9月17日贝特兰外传 → 挖佩佩（名7最早，高速度剑客）",
+          "欧露赫露外传 → 挖迪雅各（名8最早）"
+        ],
+        pitfalls: [
+          "本线靠富裕区战备增强+军团兵派遣四线最有钱，专门用来承包最贵的丹提（名6最早，8000G）！",
+          "本家4章免费拿莉利安（省5000G）和莱桑达（省铁枪×5），开局名2免费白嫖T0神奶索绯雅！",
+          "奇洛伊卡（要圣水×8）、嘉丝敏（5000G）、伊欧（4000G）、努蒂奴（铁斧×3）全跳过！"
+        ]
+      },
+      "蕾达": {
+        clan: "蔷薇风暴",
+        lordId: "chr-7",
+        colorClass: "rec-leda",
+        cssVar: "var(--leda)",
+        goldEst: "6,510G（易尼奥尼3000G + 绯亚娜3000G + 嘉丝敏500G + 札可捏10G）",
+        items: [
+          "辉光鱼 ×1（妮涅）→ 最易：布隆提斯湖探索采集",
+          "铁剑 ×3（罗蕾塔）→ 最易：帝都武器店买(1500G) / 商会姬金鱼草×6换",
+          "圣水 ×3（奇洛伊卡）→ 最易：欧西利斯村(库存3) / 帝都道具店(500G)",
+          "紫色胸针 ×1（若迪线没收齐利科/内森）→ 9~10章亚库席翁溪谷打盗贼团掉"
+        ],
+        quests: [
+          "【必做限定！】第10章爱娜特莉亚外传 → 挖沙兰（名8，四选答：明白了→萨拉米斯国→达·米纳→搁浅的巨船）",
+          "露露蒂雅的要求（名7最早）"
+        ],
+        pitfalls: [
+          "蕾达篇初期只有4人开荒较难：名2先收卡塔妮雅、名3立刻白嫖T0古扎岚、名4花500G收嘉丝敏+圣水×3收奇洛伊卡、名5收罗蕾塔+绯亚娜，瞬间起飞！",
+          "本家免费白拿两大真神西洛可+奥琳琵娅+穆（省佳兰×3）！",
+          "易尼奥尼在这线只要3000G（凯/迪6000G），嘉丝敏只要500G（迪/赛5000G），通过酒馆兴行赚钱极轻松！",
+          "注意：乌修拉、佩佩、盖茨在蕾达篇均不可招募，已分配给迪/赛线。"
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "fe_fw_recruit_checks_v1";
+    const THEME_KEY = "fe_fw_theme_v1";
+    let checks = {};
+    try {
+      checks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) { checks = {}; }
+
+    let currentRoute = "凯伊";
+    const DATA = window.FE_DATA || [];
+    const ITEMS = window.FE_ITEMS || [];
+    const ITEM_MAP = Object.fromEntries(ITEMS.map(it => [it.key, it]));
+    const PART1_CHARS = DATA.filter(c => c.cat !== "hidden");
+    const HIDDEN_CHARS = DATA.filter(c => c.cat === "hidden");
+
+    function saveChecks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(checks));
+    }
+
+    function isChecked(cid, route) {
+      return Boolean(checks[cid] && checks[cid][route]);
+    }
+
+    function isAnyCollected(c) {
+      if (c.cat === "hidden") return Boolean(checks[c.id] && checks[c.id]._unlocked);
+      return ROUTES.some(r => isChecked(c.id, r));
+    }
+
+    function toggleCheck(cid, route, ev) {
+      if (ev) ev.stopPropagation();
+      const ch = DATA.find(x => x.id === cid);
+      if (!ch) return;
+      if (ch.cat === "hidden") {
+        checks[cid] = checks[cid] || {};
+        checks[cid]._unlocked = !checks[cid]._unlocked;
+      } else {
+        if (ch.routes[route] && ch.routes[route].type === "no") return;
+        checks[cid] = checks[cid] || {};
+        checks[cid][route] = !checks[cid][route];
+      }
+      saveChecks();
+      renderAll();
+    }
+
+    function tierBadge(tier) {
+      const cls = tier === "T0" ? "b-t0"
+        : tier === "T0.5" ? "b-t05"
+        : tier === "T1" ? "b-t1"
+        : tier === "T1.5" ? "b-t15"
+        : tier === "T2" ? "b-t2"
+        : "b-norm";
+      return `<span class="badge ${cls}">${tier}</span>`;
+    }
+
+    function shortCond(c, r) {
+      const info = c.routes[r];
+      if (!info) return "—";
+      if (info.type === "lord") return "主角";
+      if (info.type === "story") return "免费剧情";
+      if (info.type === "no") return "不可招";
+      if (info.type === "hidden2") return "2部隐藏";
+      let extra = "";
+      const joined = (info.cond || []).join(" ");
+      const mGold = joined.match(/(\d+G)/);
+      if (joined.includes("10G")) extra = "10G";
+      else if (mGold) extra = mGold[1];
+      else if (joined.includes("辉光鱼")) extra = "鱼×1";
+      else if (joined.includes("沙虫肉")) extra = "沙虫×3";
+      else if (joined.includes("铁剑")) extra = "铁剑×3";
+      else if (joined.includes("铁枪")) extra = "铁枪×5";
+      else if (joined.includes("圣水×3")) extra = "圣水×3";
+      else if (joined.includes("圣水×8")) extra = "圣水×8";
+      else if (joined.includes("巨大肉")) extra = "巨肉×3";
+      else if (joined.includes("椰枣")) extra = "椰枣×10";
+      else if (joined.includes("佳兰")) extra = "佳兰×3";
+      else if (joined.includes("雀鳝")) extra = "雀鳝×2";
+      else if (joined.includes("青铜斧")) extra = "铜斧×2";
+      else if (joined.includes("铁斧")) extra = "铁斧×3";
+      else if (joined.includes("铁弓×2")) extra = "铁弓×2";
+      else if (joined.includes("铁弓×3")) extra = "铁弓×3";
+      else if (joined.includes("要求1～3")) extra = "3连委托";
+      else if (joined.includes("的要求")) extra = "支线委托";
+      else if (joined.includes("外传")) extra = "外传";
+      else if (joined.includes("反面") || joined.includes("乾酪") || joined.includes("需要")) extra = "问答";
+      return `名${info.rep}${extra ? "·" + extra : ""}`;
+    }
+
+    function renderStats() {
+      const p1Collected = PART1_CHARS.filter(isAnyCollected).length;
+      const allCollected = DATA.filter(isAnyCollected).length;
+      const p1Pct = Math.round((p1Collected / PART1_CHARS.length) * 100);
+
+      let html = `
+        <div class="stat-card">
+          <div class="stat-label"><span>第1部四线全收集进度</span><span>${p1Pct}%</span></div>
+          <div class="stat-val">${p1Collected} / ${PART1_CHARS.length}</div>
+          <div class="stat-sub">含全部 67 人总收集：${allCollected} / ${DATA.length}</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${p1Pct}%"></div></div>
+        </div>
+      `;
+
+      ROUTES.forEach(r => {
+        const recTotal = DATA.filter(c => c.recRoutes.includes(r)).length;
+        const checkedCnt = PART1_CHARS.filter(c => isChecked(c.id, r)).length;
+        const pct = recTotal ? Math.min(100, Math.round((checkedCnt / recTotal) * 100)) : 0;
+        const meta = ROUTE_META[r];
+        html += `
+          <div class="stat-card">
+            <div class="stat-label"><span>${r}篇（${meta.clan}）</span><span>目标 ${recTotal}人</span></div>
+            <div class="stat-val">${checkedCnt} <span style="font-size:13px;font-weight:500;color:#cfc4b0;">已勾选</span></div>
+            <div class="stat-sub">预计金币：${meta.goldEst}</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      });
+
+      document.getElementById("statsDashboard").innerHTML = html;
+    }
+
+    function charCardHtml(c, highlightRoute = null) {
+      const collected = isAnyCollected(c);
+      const pills = ROUTES.map(r => {
+        const info = c.routes[r];
+        const isRec = c.recRoutes.includes(r);
+        const isNo = info.type === "no";
+        const chk = isChecked(c.id, r);
+        const cls = [
+          "r-pill",
+          isRec ? ROUTE_META[r].colorClass : "",
+          isNo ? "is-no" : "",
+          chk ? "checked" : ""
+        ].join(" ");
+        const mark = isRec ? "★ " : "";
+        return `
+          <div class="${cls}" onclick="toggleCheck('${c.id}','${r}',event)" title="点击切换【${r}篇】已招募状态">
+            <span class="r-name">${mark}${r}</span>
+            <span class="r-cond">${shortCond(c, r)}</span>
+          </div>
+        `;
+      }).join("");
+
+      const ps = c.personalSkill && c.personalSkill.name ? `特技：${c.personalSkill.name}` : "";
+      const recCls = c.recClasses && c.recClasses.length ? `推荐：${c.recClasses.join(" / ")}` : "";
+      const routeNote = highlightRoute && c.routes[highlightRoute] && c.routes[highlightRoute].hard
+        ? `<div class="cell-hard">⚠ ${c.routes[highlightRoute].hard}</div>` : "";
+      const itemTips = (c.needItems || [])
+        .map(k => ITEM_MAP[k])
+        .filter(it => it && (it.inPlan || c.cat === "home"))
+        .slice(0, 1)
+        .map(it => `<div class="card-item-tip"><strong>📦 物品速取【${it.name}】</strong>：${it.shortTip}</div>`)
+        .join("");
+
+      return `
+        <article class="char-card ${collected ? "all-done" : ""}">
+          <div class="card-top" onclick="openModal('${c.id}')">
+            <img class="avatar" src="${c.img}" alt="${c.name}" loading="lazy" />
+            <div class="card-meta">
+              <div class="name-row">
+                <span class="char-name">${c.name}</span>
+                ${tierBadge(c.tier)}
+                <span class="badge b-cost">${c.costType}</span>
+                ${collected ? '<span class="badge b-ok">✓ 已收</span>' : ''}
+              </div>
+              <div class="sub-info">${ps}${ps && recCls ? " · " : ""}${recCls}</div>
+            </div>
+          </div>
+          <div class="card-reason">${c.reason}${routeNote}</div>
+          ${itemTips}
+          <div class="route-pills">${pills}</div>
+        </article>
+      `;
+    }
+
+    function renderPlan() {
+      const sections = [
+        {
+          key: "free4",
+          title: "第一层：四线无脑白嫖（零资源 / 10G砍价 / 纯问答 / 外传直招）",
+          desc: "共 11 人｜支援刷满后只要名声达标直接点，四线全收稳赚不赔（含 T0 古扎岚、T0 索绯雅、T0.5 卡塔妮雅、T1 亚历珊德拉！）"
+        },
+        {
+          key: "multi",
+          title: "第二层：值得多线投资的 T0～T1 强力核心",
+          desc: "共 6 人｜少量资源或顺手委托，但强度顶尖且极适合多线推图与第 3 部因果融合（避开高价/高名声坑线）"
+        },
+        {
+          key: "single",
+          title: "第三层：路线限定 & 高价/麻烦角色「最优单线承包」",
+          desc: "共 17 人｜只挑最便宜、最早、避开无素材坑的那 1 条线挖一次（带 ★ 为本方案推荐承包路线）"
+        },
+        {
+          key: "home",
+          title: "第四层：四大阵营本家免费成员（绝不在外线交冤枉钱）",
+          desc: "共 12 人｜本家路线剧情免费入队，外线动辄要 3000～5000G、5铁枪或跑腿委托（西洛可、奥琳琵娅已升入第二层多线核心）"
+        },
+        {
+          key: "lord",
+          title: "四条路线主角（各自本篇自动加入）",
+          desc: "共 4 人｜第 1 部他线不可招募，通关各自战争篇后于第 3 部救世篇自动合流与因果融合"
+        }
+      ];
+
+      let html = "";
+      sections.forEach(s => {
+        const list = DATA.filter(c => c.cat === s.key);
+        html += `
+          <div class="sec-head">
+            <h2 class="sec-title">${s.title}</h2>
+            <p class="sec-desc">${s.desc}</p>
+          </div>
+          <div class="card-grid">${list.map(c => charCardHtml(c)).join("")}</div>
+        `;
+      });
+      document.getElementById("planContent").innerHTML = html;
+    }
+
+    function renderRouteTab() {
+      // Switcher buttons
+      document.getElementById("routeSwitcher").innerHTML = ROUTES.map(r => {
+        const meta = ROUTE_META[r];
+        const lord = DATA.find(c => c.id === meta.lordId);
+        const recCnt = DATA.filter(c => c.recRoutes.includes(r)).length;
+        const doneCnt = PART1_CHARS.filter(c => isChecked(c.id, r)).length;
+        return `
+          <button class="route-btn ${currentRoute === r ? "active" : ""}" data-r="${r}" onclick="selectRoute('${r}')">
+            <img src="${lord ? lord.img : ""}" alt="${r}" />
+            <div>
+              <div class="rb-title">${r}篇 · ${meta.clan}</div>
+              <div class="rb-sub">推荐收编 ${recCnt} 人 · 已勾 ${doneCnt} 人</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      const r = currentRoute;
+      const meta = ROUTE_META[r];
+
+      // Categorize characters for this route
+      const autoFree = DATA.filter(c => c.cat !== "hidden" && (c.routes[r].type === "lord" || c.routes[r].type === "story"));
+      const exclusiveSingle = DATA.filter(c => c.cat === "single" && c.recRoutes.includes(r))
+        .sort((a, b) => (a.routes[r].rep || 0) - (b.routes[r].rep || 0));
+      const multiCore = DATA.filter(c => c.cat === "multi" && c.recRoutes.includes(r) && c.routes[r].type === "scout")
+        .sort((a, b) => (a.routes[r].rep || 0) - (b.routes[r].rep || 0));
+      const freeScout = DATA.filter(c => c.cat === "free4" && c.recRoutes.includes(r) && c.routes[r].type === "scout")
+        .sort((a, b) => (a.routes[r].rep || 0) - (b.routes[r].rep || 0));
+      const hidden2 = DATA.filter(c => c.cat === "hidden" && c.recRoutes.includes(r));
+      const skipList = PART1_CHARS.filter(c => c.routes[r].type === "scout" && !c.recRoutes.includes(r));
+
+      let html = `
+        <div class="route-summary-grid">
+          <div class="summary-box">
+            <h3>🎒 ${r}篇需备物资与金币（${meta.goldEst}）</h3>
+            <ul>${meta.items.map(i => `<li>${i}</li>`).join("")}</ul>
+          </div>
+          <div class="summary-box">
+            <h3>📜 ${r}篇必做外传与专属委托</h3>
+            <ul>${meta.quests.map(q => `<li>${q}</li>`).join("")}</ul>
+          </div>
+          <div class="summary-box">
+            <h3>💡 ${r}篇省钱策略 & 避坑提醒</h3>
+            <ul>${meta.pitfalls.map(p => `<li>${p}</li>`).join("")}</ul>
+          </div>
+        </div>
+      `;
+
+      const groups = [
+        { title: `① ${r}篇剧情免费加入（${autoFree.length}人）`, desc: "主线自动入队，零金币零消耗", list: autoFree },
+        { title: `② ${r}篇专属承包：路线限定 / 最省钱一次性角色（${exclusiveSingle.length}人）`, desc: "按名声从低到高排序，在本线拿最划算，别漏！", list: exclusiveSingle },
+        { title: `③ ${r}篇推荐多线强角（${multiCore.length}人）`, desc: "高强度核心主力，按名声从低到高尽早挖角防压级", list: multiCore },
+        { title: `④ ${r}篇零成本顺手白嫖（${freeScout.length}人）`, desc: "名声达标直接点（含 10G 札可捏与纯问答角色）", list: freeScout },
+      ];
+      if (hidden2.length) {
+        groups.push({ title: `⑤ ${r}篇专属第 2 部隐藏角色（${hidden2.length}人）`, desc: "第 1 部 9~10 章完成「亡妹的饰品」开启", list: hidden2 });
+      }
+
+      groups.forEach(g => {
+        if (!g.list.length) return;
+        html += `
+          <div class="sec-head">
+            <h2 class="sec-title">${g.title}</h2>
+            <p class="sec-desc">${g.desc}</p>
+          </div>
+          <div class="card-grid">${g.list.map(c => charCardHtml(c, r)).join("")}</div>
+        `;
+      });
+
+      // Skipped summary table
+      html += `
+        <div class="sec-head">
+          <h2 class="sec-title">⏭️ 本线建议跳过（省钱/避坑）名单（${skipList.length}人）</h2>
+          <p class="sec-desc">这些角色在其它路线免费或更便宜，在本线可跳过省资源</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>角色</th><th>本线条件（偏贵/麻烦）</th><th>建议改去哪条线拿</th></tr></thead>
+            <tbody>
+              ${skipList.map(c => {
+                const info = c.routes[r];
+                const condTxt = (info.cond || []).slice(0, 2).join("；") || "无附加";
+                return `
+                  <tr>
+                    <td>
+                      <div class="td-char" onclick="openModal('${c.id}')">
+                        <img class="avatar-sm" src="${c.img}" alt="${c.name}" loading="lazy" />
+                        <div><strong>${c.name}</strong><br/>${tierBadge(c.tier)}</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div><strong>名声 ${info.rep}</strong> · 支援 ${info.sup} ${info.when ? `(${info.when})` : ""}</div>
+                      <div class="cell-cond">${condTxt}</div>
+                      ${info.hard ? `<div class="cell-hard">⚠ ${info.hard}</div>` : ""}
+                    </td>
+                    <td><strong>${c.recRoutes.join(" / ")}篇</strong><div class="cell-cond">${c.reason}</div></td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById("routeDetail").innerHTML = html;
+    }
+
+    function selectRoute(r) {
+      currentRoute = r;
+      renderRouteTab();
+    }
+
+    function renderMatrix() {
+      const q = (document.getElementById("matrixSearch").value || "").trim().toLowerCase();
+      const cat = document.getElementById("matrixCat").value;
+      const tier = document.getElementById("matrixTier").value;
+      const onlyUn = document.getElementById("matrixUncollected").checked;
+
+      const list = PART1_CHARS.filter(c => {
+        if (cat !== "all" && c.cat !== cat) return false;
+        if (tier !== "all" && c.tier !== tier) return false;
+        if (onlyUn && isAnyCollected(c)) return false;
+        if (q) {
+          const blob = [
+            c.name, c.faction, c.costType, c.reason,
+            (c.personalSkill && c.personalSkill.name) || "",
+            ...(c.recClasses || []),
+            ...ROUTES.flatMap(r => c.routes[r].cond || [])
+          ].join(" ").toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("matrixCount").textContent = `显示 ${list.length} / ${PART1_CHARS.length} 位第1部角色`;
+
+      const catLabel = {
+        free4: "四线白嫖",
+        multi: "多线强角",
+        home: "本家免费",
+        single: "单线承包",
+        lord: "本篇主角"
+      };
+
+      document.getElementById("matrixBody").innerHTML = list.map(c => {
+        const cells = ROUTES.map(r => {
+          const info = c.routes[r];
+          const isRec = c.recRoutes.includes(r);
+          const chk = isChecked(c.id, r);
+          if (info.type === "no") {
+            return `<td><div class="cell-route cell-no">不可招募</div></td>`;
+          }
+          const condLines = (info.cond || []).filter(t => !t.startsWith("网友反馈")).slice(0, 2);
+          return `
+            <td>
+              <div class="cell-route ${isRec ? "cell-rec" : ""}">
+                <div>
+                  ${isRec ? "<strong>★ 推荐</strong> · " : ""}
+                  <strong>${info.label}</strong>
+                  ${info.when ? `<span style="color:var(--text-muted);font-size:11px;"> (${info.when})</span>` : ""}
+                </div>
+                ${condLines.map(cl => `<div class="cell-cond">${cl}</div>`).join("")}
+                ${info.hard ? `<div class="cell-hard">⚠ 避坑：${info.hard.slice(0, 48)}...</div>` : ""}
+                <label class="mini-chk" onclick="event.stopPropagation()">
+                  <input type="checkbox" ${chk ? "checked" : ""} onchange="toggleCheck('${c.id}','${r}')" />
+                  ${chk ? "已招募" : "勾选"}
+                </label>
+              </div>
+            </td>
+          `;
+        }).join("");
+
+        return `
+          <tr>
+            <td>
+              <div class="td-char" onclick="openModal('${c.id}')">
+                <img class="avatar-sm" src="${c.img}" alt="${c.name}" loading="lazy" />
+                <div>
+                  <div style="font-weight:800;font-size:14px;">${c.name}</div>
+                  <div style="margin-top:2px;">${tierBadge(c.tier)}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div><strong>${catLabel[c.cat] || c.cat}</strong></div>
+              <div class="cell-cond">${c.costType}</div>
+              <div class="cell-cond" style="color:var(--gold);font-weight:700;">推：${c.recRoutes.join(" / ")}</div>
+            </td>
+            ${cells}
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderHidden() {
+      document.getElementById("hiddenGrid").innerHTML = HIDDEN_CHARS.map(c => {
+        const unlocked = isAnyCollected(c);
+        const ps = c.personalSkill && c.personalSkill.name ? `特技：${c.personalSkill.name}` : "";
+      const hiddenItemTip = (c.needItems || [])
+        .map(k => ITEM_MAP[k])
+        .filter(Boolean)
+        .map(it => `<div class="card-item-tip"><strong>📦 关键道具【${it.name}】</strong>：${it.shortTip}</div>`)
+        .join("");
+        return `
+          <article class="char-card ${unlocked ? "all-done" : ""}">
+            <div class="card-top" onclick="openModal('${c.id}')">
+              <img class="avatar" src="${c.img}" alt="${c.name}" loading="lazy" />
+              <div class="card-meta">
+                <div class="name-row">
+                  <span class="char-name">${c.name}</span>
+                  ${tierBadge(c.tier)}
+                  <span class="badge b-cost">${c.costType}</span>
+                </div>
+                <div class="sub-info">${c.primary}${ps ? " · " + ps : ""}</div>
+              </div>
+            </div>
+            <div class="card-reason">${c.reason}</div>
+            ${hiddenItemTip}
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
+              <span style="font-size:12px;color:var(--text-muted);">点击头像看详细资料</span>
+              <button class="btn btn-light" style="padding:5px 11px;font-size:12px;" onclick="toggleCheck('${c.id}','_unlocked',event)">
+                ${unlocked ? "✓ 已解锁收集" : "标记为已解锁"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderItemGuides() {
+      const q = (document.getElementById("itemSearch").value || "").trim().toLowerCase();
+      const onlyPlan = document.getElementById("itemOnlyPlan").checked;
+
+      const list = ITEMS.filter(it => {
+        if (onlyPlan && !it.inPlan) return false;
+        if (q) {
+          const charNames = (it.forChars || []).map(id => (DATA.find(c => c.id === id) || {}).name || "");
+          const blob = [it.name, it.cat, it.price, it.needDesc, it.easiest, it.regular, ...charNames].join(" ").toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("itemCount").textContent = `显示 ${list.length} / ${ITEMS.length} 种招募物品`;
+
+      document.getElementById("itemGuideGrid").innerHTML = list.map(it => {
+        const avatars = (it.forChars || []).map(id => {
+          const ch = DATA.find(c => c.id === id);
+          return ch ? `<img src="${ch.img}" alt="${ch.name}" title="点击查看【${ch.name}】详情" onclick="openModal('${ch.id}')" />` : "";
+        }).join("");
+        return `
+          <article class="item-card ${it.inPlan ? "" : "not-in-plan"}">
+            <div class="item-head">
+              <div>
+                <div class="name-row">
+                  <span class="item-title">${it.name}</span>
+                  <span class="badge b-cost">${it.cat}</span>
+                  <span class="badge ${it.inPlan ? "b-ok" : "b-norm"}">${it.inPlan ? "本规划需准备" : "本规划已跳过"}</span>
+                </div>
+                <div class="sub-info" style="margin-top:3px;">${it.needDesc} · 参考价：<strong>${it.price}</strong></div>
+              </div>
+              <div class="item-avatars">${avatars}</div>
+            </div>
+            <div class="item-row item-easy"><strong>⚡ 最容易 / 最省事获取：</strong>${it.easiest}</div>
+            <div class="item-row item-reg"><strong>🧭 常规 / 省钱 / 备选途径：</strong>${it.regular}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(cid) {
+      const c = DATA.find(x => x.id === cid);
+      if (!c) return;
+      const g = c.growth || {};
+      const gLabels = [
+        ["hp", "HP"], ["str", "力量"], ["mag", "魔力"],
+        ["dex", "技巧"], ["spd", "速度"], ["lck", "幸运"],
+        ["def", "守备"], ["res", "魔防"], ["cha", "魅力"]
+      ];
+      const growthHtml = Object.keys(g).length ? `
+        <h4 style="margin:14px 0 6px;">成长率（合计 ${c.growthTotal || "—"}%）</h4>
+        <div class="growth-bars">
+          ${gLabels.map(([k, lb]) => `
+            <div class="g-item">
+              <div style="display:flex;justify-content:space-between;"><span>${lb}</span><strong>${g[k] ?? "—"}%</strong></div>
+              <div class="g-bar"><span style="width:${Math.min(100, (g[k] || 0) * 1.3)}%"></span></div>
+            </div>
+          `).join("")}
+        </div>
+      ` : `<p style="font-size:12.5px;color:var(--text-muted);">神位/特殊同伴无常规成长率数据。</p>`;
+
+      const ps = c.personalSkill && c.personalSkill.name
+        ? `<div class="card-reason" style="margin-top:8px;"><strong>个人特技【${c.personalSkill.name}】</strong>：${c.personalSkill.text || ""}</div>`
+        : "";
+
+      const routeRows = c.cat !== "hidden" ? `
+        <h4 style="margin:14px 0 8px;">四条路线招募条件详情</h4>
+        <table class="tip-table" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+          <thead><tr><th>路线</th><th>门槛</th><th>附加条件 / 避坑提醒</th><th>状态</th></tr></thead>
+          <tbody>
+            ${ROUTES.map(r => {
+              const info = c.routes[r];
+              const isRec = c.recRoutes.includes(r);
+              const chk = isChecked(c.id, r);
+              return `
+                <tr style="${isRec ? "background:var(--gold-soft);" : ""}">
+                  <td><strong>${isRec ? "★ " : ""}${r}篇</strong></td>
+                  <td>${info.label}${info.when ? `<br/><span style="font-size:11px;color:var(--text-muted);">${info.when}</span>` : ""}</td>
+                  <td>
+                    ${(info.cond || []).map(t => `<div>• ${t}</div>`).join("") || "无附加条件"}
+                    ${info.hard ? `<div class="cell-hard">⚠ ${info.hard}</div>` : ""}
+                  </td>
+                  <td>
+                    ${info.type === "no" ? "—" : `
+                      <label class="mini-chk">
+                        <input type="checkbox" ${chk ? "checked" : ""} onchange="toggleCheck('${c.id}','${r}');openModal('${c.id}')" />
+                        ${chk ? "已招" : "未招"}
+                      </label>
+                    `}
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      ` : `
+        <h4 style="margin:14px 0 6px;">完整解锁说明</h4>
+        <div class="card-reason">${c.recruitText || c.reason}</div>
+      `;
+
+      const itemDetailHtml = (c.needItems && c.needItems.length) ? `
+        <h4 style="margin:14px 0 6px;">📦 招募/支线所需物品获取攻略</h4>
+        ${c.needItems.map(k => {
+          const it = ITEM_MAP[k];
+          if (!it) return "";
+          return `
+            <div class="item-row item-easy" style="margin-bottom:6px;">
+              <div><strong>【${it.name}】</strong>（参考价：${it.price}）</div>
+              <div style="margin-top:3px;"><strong>⚡ 最容易获取：</strong>${it.easiest}</div>
+              <div style="margin-top:3px;"><strong>🧭 常规 / 备选：</strong>${it.regular}</div>
+            </div>
+          `;
+        }).join("")}
+      ` : "";
+
+      document.getElementById("charModalBody").innerHTML = `
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <div class="modal-header">
+          <img class="modal-avatar" src="${c.img}" alt="${c.name}" />
+          <div>
+            <div class="name-row">
+              <span style="font-size:22px;font-weight:800;">${c.name}</span>
+              ${tierBadge(c.tier)}
+              <span class="badge b-cost">${c.costType}</span>
+            </div>
+            <div class="sub-info" style="margin-top:5px;">
+              初始兵种：${c.startClass || "—"} · 擅长：${(c.skillsGood || []).join(" / ") || "—"}
+              ${c.recClasses && c.recClasses.length ? `<br/>推荐进阶：${c.recClasses.join(" / ")}` : ""}
+              ${c.bloodMarks && c.bloodMarks.length ? `<br/>血印：${c.bloodMarks.join(" / ")}` : ""}
+            </div>
+          </div>
+        </div>
+        <div class="callout" style="margin-bottom:10px;"><strong>规划建议：</strong>${c.reason}</div>
+        ${itemDetailHtml}
+        ${ps}
+        ${growthHtml}
+        ${routeRows}
+      `;
+      document.getElementById("charModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("charModal").classList.remove("open");
+    }
+
+    document.getElementById("charModal").addEventListener("click", (e) => {
+      if (e.target.id === "charModal") closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Filters
+    ["matrixSearch", "matrixCat", "matrixTier", "matrixUncollected"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderMatrix);
+      document.getElementById(id).addEventListener("change", renderMatrix);
+    });
+    ["itemSearch", "itemOnlyPlan"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderItemGuides);
+      document.getElementById(id).addEventListener("change", renderItemGuides);
+    });
+
+    // Preset & Clear
+    document.getElementById("btnApplyPreset").addEventListener("click", () => {
+      const next = {};
+      DATA.forEach(c => {
+        if (c.cat === "hidden") {
+          next[c.id] = { _unlocked: true };
+        } else {
+          next[c.id] = {};
+          c.recRoutes.forEach(r => { next[c.id][r] = true; });
+        }
+      });
+      checks = next;
+      saveChecks();
+      renderAll();
+    });
+
+    document.getElementById("btnClearChecks").addEventListener("click", () => {
+      checks = {};
+      saveChecks();
+      renderAll();
+    });
+
+    // Theme
+    const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    document.getElementById("btnTheme").textContent = savedTheme === "dark" ? "☀️ 切换羊皮纸" : "🌙 切换夜览";
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", cur);
+      localStorage.setItem(THEME_KEY, cur);
+      document.getElementById("btnTheme").textContent = cur === "dark" ? "☀️ 切换羊皮纸" : "🌙 切换夜览";
+    });
+
+    function renderAll() {
+      renderStats();
+      renderPlan();
+      renderRouteTab();
+      renderMatrix();
+      renderHidden();
+      renderItemGuides();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
