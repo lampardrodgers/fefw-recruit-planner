@@ -286,8 +286,9 @@
     /* Cards Grid */
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
       gap: 14px;
+      align-items: stretch;
     }
     .char-card {
       background: var(--bg-elev);
@@ -297,6 +298,7 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      height: 100%;
       gap: 10px;
       transition: transform 0.14s ease, border-color 0.14s ease;
       position: relative;
@@ -370,28 +372,86 @@
       font-size: 12px;
       color: var(--text-muted);
       margin-top: 3px;
+      line-height: 1.45;
+      min-height: 35px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .card-reason {
       font-size: 12.5px;
       color: var(--text);
       background: var(--bg-subtle);
-      padding: 8px 10px;
+      padding: 9px 11px;
       border-radius: 9px;
-      line-height: 1.5;
+      line-height: 1.52;
+      flex: 1;
     }
 
-    /* 4-Route Pills inside Card */
+    /* Unified 3rd-band action/condition bar so every card aligns */
+    .card-action-bar {
+      font-size: 11.5px;
+      line-height: 1.4;
+      padding: 7px 10px;
+      border-radius: 9px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+    }
+    .card-action-bar .act-ic { font-size: 14px; flex-shrink: 0; }
+    .card-action-bar .act-txt {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .act-item {
+      background: var(--ok-bg);
+      border-color: rgba(31, 122, 76, 0.28);
+      color: var(--text);
+    }
+    .act-quest {
+      background: rgba(181, 132, 29, 0.12);
+      border-color: rgba(181, 132, 29, 0.3);
+      color: var(--text);
+    }
+    .act-gold {
+      background: var(--gold-soft);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .act-quiz {
+      background: rgba(38, 86, 153, 0.1);
+      border-color: rgba(38, 86, 153, 0.25);
+      color: var(--text);
+    }
+    .act-free {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    /* 4-Route Pills inside Card (3-line zero-wrap layout with Support Lv) */
     .route-pills {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
+      margin-top: auto;
     }
     .r-pill {
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 5px 4px;
+      padding: 6px 3px;
+      min-height: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
       text-align: center;
-      font-size: 11px;
       cursor: pointer;
       user-select: none;
       transition: all 0.14s;
@@ -399,8 +459,31 @@
       position: relative;
     }
     .r-pill:hover { border-color: var(--gold); }
-    .r-pill .r-name { font-weight: 800; display: block; font-size: 11px; }
-    .r-pill .r-cond { display: block; font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
+    .r-pill .r-name {
+      font-weight: 800;
+      font-size: 11px;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .r-pill .r-req {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .r-pill .r-tag {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      background: rgba(128, 115, 90, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
     .r-pill.rec-cai { border-color: var(--cai); background: var(--cai-bg); }
     .r-pill.rec-cai .r-name { color: var(--cai); }
     .r-pill.rec-dietrich { border-color: var(--dietrich); background: var(--dietrich-bg); }
@@ -1128,37 +1211,51 @@
       return `<span class="badge ${cls}">${tier}</span>`;
     }
 
-    function shortCond(c, r) {
+    function pillLines(c, r) {
       const info = c.routes[r];
-      if (!info) return "—";
-      if (info.type === "lord") return "主角";
-      if (info.type === "story") return "免费剧情";
-      if (info.type === "no") return "不可招";
-      if (info.type === "hidden2") return "2部隐藏";
-      let extra = "";
+      if (!info) return { req: "—", tag: "—" };
+      if (info.type === "lord") return { req: "本篇主角", tag: "自动加入" };
+      if (info.type === "story") return { req: "剧情免费", tag: "零消耗" };
+      if (info.type === "no") return { req: "不可招募", tag: "—" };
+      if (info.type === "hidden2") return { req: "第2部隐藏", tag: "亡妹支线" };
+      const req = `名${info.rep} · 支${info.sup}`;
       const joined = (info.cond || []).join(" ");
+      let tag = "零消耗";
       const mGold = joined.match(/(\d+G)/);
-      if (joined.includes("10G")) extra = "10G";
-      else if (mGold) extra = mGold[1];
-      else if (joined.includes("辉光鱼")) extra = "鱼×1";
-      else if (joined.includes("沙虫肉")) extra = "沙虫×3";
-      else if (joined.includes("铁剑")) extra = "铁剑×3";
-      else if (joined.includes("铁枪")) extra = "铁枪×5";
-      else if (joined.includes("圣水×3")) extra = "圣水×3";
-      else if (joined.includes("圣水×8")) extra = "圣水×8";
-      else if (joined.includes("巨大肉")) extra = "巨肉×3";
-      else if (joined.includes("椰枣")) extra = "椰枣×10";
-      else if (joined.includes("佳兰")) extra = "佳兰×3";
-      else if (joined.includes("雀鳝")) extra = "雀鳝×2";
-      else if (joined.includes("青铜斧")) extra = "铜斧×2";
-      else if (joined.includes("铁斧")) extra = "铁斧×3";
-      else if (joined.includes("铁弓×2")) extra = "铁弓×2";
-      else if (joined.includes("铁弓×3")) extra = "铁弓×3";
-      else if (joined.includes("要求1～3")) extra = "3连委托";
-      else if (joined.includes("的要求")) extra = "支线委托";
-      else if (joined.includes("外传")) extra = "外传";
-      else if (joined.includes("反面") || joined.includes("乾酪") || joined.includes("需要")) extra = "问答";
-      return `名${info.rep}${extra ? "·" + extra : ""}`;
+      if (joined.includes("10G")) tag = "砍价10G";
+      else if (mGold) tag = mGold[1];
+      else if (joined.includes("辉光鱼")) tag = "辉光鱼×1";
+      else if (joined.includes("沙虫肉")) tag = "沙虫×3";
+      else if (joined.includes("铁剑")) tag = "铁剑×3";
+      else if (joined.includes("铁枪")) tag = "铁枪×5";
+      else if (joined.includes("圣水×3")) tag = "圣水×3";
+      else if (joined.includes("圣水×8")) tag = "圣水×8";
+      else if (joined.includes("巨大肉")) tag = "巨肉×3";
+      else if (joined.includes("椰枣")) tag = "椰枣×10";
+      else if (joined.includes("佳兰")) tag = "佳兰×3";
+      else if (joined.includes("雀鳝")) tag = "雀鳝×2";
+      else if (joined.includes("青铜斧")) tag = "铜斧×2";
+      else if (joined.includes("铁斧")) tag = "铁斧×3";
+      else if (joined.includes("铁弓×2")) tag = "铁弓×2";
+      else if (joined.includes("铁弓×3")) tag = "铁弓×3";
+      else if (joined.includes("达·米纳手甲")) tag = "送手甲";
+      else if (joined.includes("要求1～3")) tag = "3连委托";
+      else if (joined.includes("的要求")) tag = "支线委托";
+      else if (joined.includes("外传") && (joined.includes("明白了") || joined.includes("答「是」"))) tag = "外传+问答";
+      else if (joined.includes("外传")) tag = "通外传";
+      else if (joined.includes("反面") || joined.includes("乾酪") || joined.includes("需要")) tag = "纯问答";
+      return { req, tag };
+    }
+
+    function actionBarHtml(c) {
+      const icons = { item: "📦", quest: "📜", gold: "💰", quiz: "💬", free: "✅" };
+      const t = c.actionType || "free";
+      return `
+        <div class="card-action-bar act-${t}" title="${c.actionText || ""}">
+          <span class="act-ic">${icons[t] || "✅"}</span>
+          <span class="act-txt">${c.actionText || "无特殊条件"}</span>
+        </div>
+      `;
     }
 
     function renderStats() {
@@ -1207,10 +1304,12 @@
           chk ? "checked" : ""
         ].join(" ");
         const mark = isRec ? "★ " : "";
+        const pl = pillLines(c, r);
         return `
-          <div class="${cls}" onclick="toggleCheck('${c.id}','${r}',event)" title="点击切换【${r}篇】已招募状态">
+          <div class="${cls}" onclick="toggleCheck('${c.id}','${r}',event)" title="点击切换【${r}篇】已招募状态（${pl.req} · ${pl.tag}）">
             <span class="r-name">${mark}${r}</span>
-            <span class="r-cond">${shortCond(c, r)}</span>
+            <span class="r-req">${pl.req}</span>
+            <span class="r-tag">${pl.tag}</span>
           </div>
         `;
       }).join("");
@@ -1219,12 +1318,6 @@
       const recCls = c.recClasses && c.recClasses.length ? `推荐：${c.recClasses.join(" / ")}` : "";
       const routeNote = highlightRoute && c.routes[highlightRoute] && c.routes[highlightRoute].hard
         ? `<div class="cell-hard">⚠ ${c.routes[highlightRoute].hard}</div>` : "";
-      const itemTips = (c.needItems || [])
-        .map(k => ITEM_MAP[k])
-        .filter(it => it && (it.inPlan || c.cat === "home"))
-        .slice(0, 1)
-        .map(it => `<div class="card-item-tip"><strong>📦 物品速取【${it.name}】</strong>：${it.shortTip}</div>`)
-        .join("");
 
       return `
         <article class="char-card ${collected ? "all-done" : ""}">
@@ -1241,7 +1334,7 @@
             </div>
           </div>
           <div class="card-reason">${c.reason}${routeNote}</div>
-          ${itemTips}
+          ${actionBarHtml(c)}
           <div class="route-pills">${pills}</div>
         </article>
       `;
@@ -1489,11 +1582,6 @@
       document.getElementById("hiddenGrid").innerHTML = HIDDEN_CHARS.map(c => {
         const unlocked = isAnyCollected(c);
         const ps = c.personalSkill && c.personalSkill.name ? `特技：${c.personalSkill.name}` : "";
-      const hiddenItemTip = (c.needItems || [])
-        .map(k => ITEM_MAP[k])
-        .filter(Boolean)
-        .map(it => `<div class="card-item-tip"><strong>📦 关键道具【${it.name}】</strong>：${it.shortTip}</div>`)
-        .join("");
         return `
           <article class="char-card ${unlocked ? "all-done" : ""}">
             <div class="card-top" onclick="openModal('${c.id}')">
@@ -1508,7 +1596,7 @@
               </div>
             </div>
             <div class="card-reason">${c.reason}</div>
-            ${hiddenItemTip}
+            ${actionBarHtml(c)}
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
               <span style="font-size:12px;color:var(--text-muted);">点击头像看详细资料</span>
               <button class="btn btn-light" style="padding:5px 11px;font-size:12px;" onclick="toggleCheck('${c.id}','_unlocked',event)">
@@ -1646,9 +1734,10 @@
               ${tierBadge(c.tier)}
               <span class="badge b-cost">${c.costType}</span>
             </div>
-            <div class="sub-info" style="margin-top:5px;">
+            <div class="sub-info" style="margin-top:5px;min-height:0;display:block;-webkit-line-clamp:unset;overflow:visible;">
               初始兵种：${c.startClass || "—"} · 擅长：${(c.skillsGood || []).join(" / ") || "—"}
               ${c.recClasses && c.recClasses.length ? `<br/>推荐进阶：${c.recClasses.join(" / ")}` : ""}
+              ${c.keyMagic && c.keyMagic.length ? `<br/>关键魔法：<strong>${c.keyMagic.join(" / ")}</strong>` : ""}
               ${c.bloodMarks && c.bloodMarks.length ? `<br/>血印：${c.bloodMarks.join(" / ")}` : ""}
             </div>
           </div>
