@@ -118,10 +118,23 @@
       color: #f5d896;
     }
     .hero-sub {
-      margin: 6px 0 0;
-      font-size: 13.5px;
-      color: #d7ccb8;
-      max-width: 820px;
+      margin: 8px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f3e6cc;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(245, 216, 150, 0.32);
+      padding: 3px 10px;
+      border-radius: 99px;
     }
     .hero-actions {
       display: flex;
@@ -153,6 +166,62 @@
       color: var(--text);
     }
     .btn-light:hover { background: var(--bg-subtle); }
+    .sys-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 216, 150, 0.14);
+      border: 1px solid rgba(245, 216, 150, 0.55);
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      color: #f5d896;
+      font-weight: 700;
+    }
+    .sys-select-wrap select {
+      background: #231d19;
+      color: #fff6e0;
+      border: 1px solid rgba(245, 216, 150, 0.4);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tier-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 7px;
+      margin: 10px 0 12px;
+    }
+    .tc-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .tc-item.active-sys {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid rgba(31, 122, 76, 0.28);
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
 
     /* Stats Dashboard */
     .stats-grid {
@@ -269,7 +338,7 @@
       margin: 0;
     }
 
-    /* Callout banner */
+    /* Collapsible Callout banner */
     .callout {
       background: var(--gold-soft);
       border: 1px solid var(--border-strong);
@@ -280,8 +349,43 @@
       font-size: 13.5px;
     }
     .callout strong { color: var(--text); }
-    .callout ul { margin: 6px 0 0; padding-left: 18px; }
+    .callout ul { margin: 8px 0 0; padding-left: 18px; }
     .callout li { margin: 3px 0; }
+    details.callout {
+      padding: 0;
+    }
+    details.callout > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+      user-select: none;
+    }
+    details.callout > summary::-webkit-details-marker { display: none; }
+    details.callout > summary .sum-toggle {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    details.callout > summary .sum-toggle::after {
+      content: "展开 ▾";
+    }
+    details.callout[open] > summary .sum-toggle::after {
+      content: "收起 ▴";
+    }
+    details.callout .callout-body {
+      padding: 0 16px 13px;
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 10px;
+    }
 
     /* Cards Grid */
     .card-grid {
@@ -358,12 +462,12 @@
       gap: 3px;
       white-space: nowrap;
     }
-    .b-t0 { background: #c9322c; color: #fff; }
-    .b-t05 { background: #d46b17; color: #fff; }
-    .b-t1 { background: #b5841d; color: #fff; }
-    .b-t15 { background: #36739c; color: #fff; }
-    .b-t2 { background: #5a6d7d; color: #fff; }
-    .b-norm { background: var(--bg-subtle); color: var(--text-muted); }
+    .b-lv0 { background: #c9322c; color: #fff; }
+    .b-lv1 { background: #d46b17; color: #fff; }
+    .b-lv2 { background: #b5841d; color: #fff; }
+    .b-lv3 { background: #36739c; color: #fff; }
+    .b-lv4 { background: #647482; color: #fff; }
+    .b-lv5 { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); }
     .b-cost { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border-strong); }
     .b-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(185,43,39,0.25); }
     .b-ok { background: var(--ok-bg); color: var(--ok); }
@@ -497,11 +601,31 @@
       cursor: not-allowed;
       background: var(--bg-subtle);
     }
-    .r-pill.checked {
+    .r-pill.auto-locked {
+      cursor: default;
       outline: 2px solid var(--ok);
       outline-offset: -2px;
     }
-    .r-pill.checked::after {
+    .r-pill.auto-locked::after {
+      content: "🔒";
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--ok);
+      color: #fff;
+      font-size: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .r-pill.checked:not(.auto-locked) {
+      outline: 2px solid var(--ok);
+      outline-offset: -2px;
+    }
+    .r-pill.checked:not(.auto-locked)::after {
       content: "✓";
       position: absolute;
       top: -5px;
@@ -871,14 +995,19 @@
           <div>
             <img class="hero-logo" src="images/game-logo.webp" alt="Fire Emblem: Fortune's Weave" />
             <h1>四线全角色招募规划手账</h1>
-            <p class="hero-sub">
-              官方简体中文译名全核对 · 全部 67 位角色高清头像 · 面向「吃饭重启章节刷满支援 Lv」玩法的省钱/避坑/强角多线最优方案（含 Ver.1.2.0 与 DLC 全员）
-            </p>
+            <div class="hero-sub">
+              <span class="hero-tag">🍽️ 吃饭重启刷满好感</span>
+              <span class="hero-tag">🎮 Ver.1.2.0 + DLC 全员</span>
+            </div>
           </div>
         </div>
         <div class="hero-actions">
+          <label class="sys-select-wrap" title="切换不同权威攻略站的强度评测体系，全站实时同步更新">
+            <span>🏆 强度体系</span>
+            <select id="tierSystemSelect"></select>
+          </label>
           <button class="btn btn-gold" id="btnApplyPreset" title="将本规划推荐的招募方案一键勾选预览">一键套用推荐方案</button>
-          <button class="btn" id="btnClearChecks" title="清空当前所有已招募勾选">清空勾选</button>
+          <button class="btn" id="btnClearChecks" title="清空手动挖角勾选（剧情必有角色自动保留）">清空手动勾选</button>
           <button class="btn" id="btnTheme">🌙 切换夜览</button>
         </div>
       </div>
@@ -900,16 +1029,22 @@
   <main class="container">
     <!-- TAB 1: Strategic Plan -->
     <section id="panel-plan" class="panel active">
-      <div class="callout">
-        <strong>核心思路（为什么这样分配最省钱、最不折磨且战力拉满？）：</strong>
-        <ul>
-          <li><strong>评级口径说明</strong>：彩色徽章（<strong>T0～普通</strong>）严格按<strong>纯实战能力</strong>评定（综合面板总成长、核心属性、个人特技、版本兵种契合度及 GameWith / Game8 / 中文高难评测）；金色标签单独标示<strong>招募成本与易度</strong>，两者互不混淆。</li>
-          <li><strong>支援 Lv 零瓶颈</strong>：既然通过吃饭重启章节刷满全员支援，下面所有<strong>零消耗/纯问答/砍价 10G</strong>角色全部建议四线顺手白嫖，名声到了直接点。</li>
-          <li><strong>早挖防压级</strong>：未挖角角色自动升级吃不到优质职业补正，拖到名声 9～10 再挖会变弱，所以<strong>强力多线核心优先挑名声 2～7 的路线早挖</strong>（如赛奥朵拉篇名 5 挖西洛可、名 5 挖罗蕾塔、凯/赛名 6 挖哪吒、迪/蕾名 4 挖奇洛伊卡）。</li>
-          <li><strong>两大隐藏资源天坑已绕开</strong>：① <strong>凯伊篇没有沙影堡垒刷巨人</strong>，所以需要「巨大肉×3」的<strong>哥莱亚斯</strong>锁死给迪托利希篇（名 6）；② <strong>凯伊篇地图采不到椰枣</strong>，需要「椰枣×10」的<strong>哈尔温</strong>改由赛奥朵拉篇（名 7）去西部沙漠直接买/采！</li>
-          <li><strong>直接点击卡片底部的四条路线格子</strong>即可标记「已招募」（自动本地保存），<strong>点击角色头像/姓名</strong>可查看完整成长率、个人特技与四线详情。</li>
-        </ul>
-      </div>
+      <details class="callout" data-collapse-id="plan_tips" open>
+        <summary>
+          <span>💡 核心规划思路 & 使用说明</span>
+          <span class="sum-toggle"></span>
+        </summary>
+        <div class="callout-body">
+          <ul>
+            <li><strong>多体系权威强度榜（右上角可自由切换！）</strong>：已收录 <strong>安娜手帖综合总评（28源加权）</strong>、<strong>Game8 日版</strong>、<strong>GameWith</strong>、<strong>Altema</strong>、<strong>AppMedia</strong>、<strong>穹渊中文榜</strong>、<strong>Enel 欧美硬核榜</strong>、<strong>困难无加护榜</strong> 共 8 套评测体系；点开任意角色头像可横向查看全部 8 家评分！当前展示：<strong id="curSysBanner"></strong></li>
+            <li><strong>剧情自动入队默认锁定</strong>：各路线主角与剧情免费入队角色（如迪托利希篇 2 章自动加入的艾丝梅拉尔达）默认标记为 <strong>🔒 剧情必有</strong>，无需手动勾选、清空勾选时也会自动保留。</li>
+            <li><strong>支援 Lv 零瓶颈</strong>：既然通过吃饭重启章节刷满全员支援，下面所有<strong>零消耗/纯问答/砍价 10G</strong>角色全部建议四线顺手白嫖，名声到了直接点。</li>
+            <li><strong>早挖防压级</strong>：未挖角角色自动升级吃不到优质职业补正，拖到名声 9～10 再挖会变弱，所以<strong>强力多线核心优先挑名声 2～7 的路线早挖</strong>（如赛奥朵拉篇名 5 挖西洛可、名 5 挖罗蕾塔、凯/赛名 6 挖哪吒、迪/蕾名 4 挖奇洛伊卡）。</li>
+            <li><strong>两大隐藏资源天坑已绕开</strong>：① <strong>凯伊篇没有沙影堡垒刷巨人</strong>，所以需要「巨大肉×3」的<strong>哥莱亚斯</strong>锁死给迪托利希篇（名 6）；② <strong>凯伊篇地图采不到椰枣</strong>，需要「椰枣×10」的<strong>哈尔温</strong>改由赛奥朵拉篇（名 7）去西部沙漠直接买/采！</li>
+            <li><strong>直接点击卡片底部的四条路线格子</strong>即可标记「已招募」（自动本地保存），<strong>点击角色头像/姓名</strong>可查看完整成长率、个人特技与四线详情。</li>
+          </ul>
+        </div>
+      </details>
       <div id="planContent"></div>
     </section>
 
@@ -933,12 +1068,6 @@
         </select>
         <select id="matrixTier">
           <option value="all">全部强度</option>
-          <option value="T0">T0</option>
-          <option value="T0.5">T0.5</option>
-          <option value="T1">T1</option>
-          <option value="T1.5">T1.5</option>
-          <option value="T2">T2</option>
-          <option value="普通">普通</option>
         </select>
         <label class="filter-check">
           <input type="checkbox" id="matrixUncollected" />
@@ -1050,9 +1179,15 @@
 
     <!-- TAB 5: Hidden / Part 2-3 / DLC -->
     <section id="panel-hidden" class="panel">
-      <div class="callout">
-        <strong>全 67 位角色补齐（非第 1 部常规挖角角色）：</strong>包含救世主、序幕二人、第 1 部外传解锁的第 3 部四大队长、第 2 部迪/蕾线隐藏二人组（齐利科+内森）、第 3 部存活加入三人、免费更新角色（安娜）及 DLC 第 2 弹三位神位同伴。点击卡片右下角即可勾选已解锁！
-      </div>
+      <details class="callout" data-collapse-id="hidden_tips" open>
+        <summary>
+          <span>✨ 隐藏 / 第 2～3 部 / 免费更新 & DLC 收集说明（17人）</span>
+          <span class="sum-toggle"></span>
+        </summary>
+        <div class="callout-body">
+          包含救世主、序幕二人、第 1 部外传解锁的第 3 部四大队长、第 2 部迪/蕾线隐藏二人组（齐利科+内森）、第 3 部存活加入三人、免费更新角色（安娜）及 DLC 第 2 弹三位神位同伴。点击卡片右下角即可勾选已解锁！
+        </div>
+      </details>
       <div class="card-grid" id="hiddenGrid"></div>
     </section>
   </main>
@@ -1160,10 +1295,15 @@
 
     const STORAGE_KEY = "fe_fw_recruit_checks_v1";
     const THEME_KEY = "fe_fw_theme_v1";
+    const SYS_KEY = "fe_fw_tier_sys_v1";
     let checks = {};
     try {
       checks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     } catch (e) { checks = {}; }
+
+    const SYSTEMS = window.FE_SYSTEMS || [{ id: "consensus", name: "综合总评", short: "综合总评", desc: "" }];
+    let currentSys = localStorage.getItem(SYS_KEY) || "consensus";
+    if (!SYSTEMS.some(s => s.id === currentSys)) currentSys = "consensus";
 
     let currentRoute = "凯伊";
     const DATA = window.FE_DATA || [];
@@ -1176,7 +1316,15 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(checks));
     }
 
+    function isAutoJoined(ch, route) {
+      if (!ch || !ch.routes || !ch.routes[route]) return false;
+      const t = ch.routes[route].type;
+      return t === "lord" || t === "story";
+    }
+
     function isChecked(cid, route) {
+      const ch = DATA.find(x => x.id === cid);
+      if (ch && isAutoJoined(ch, route)) return true;
       return Boolean(checks[cid] && checks[cid][route]);
     }
 
@@ -1193,6 +1341,7 @@
         checks[cid] = checks[cid] || {};
         checks[cid]._unlocked = !checks[cid]._unlocked;
       } else {
+        if (isAutoJoined(ch, route)) return; // 剧情必有角色锁定，不可取消
         if (ch.routes[route] && ch.routes[route].type === "no") return;
         checks[cid] = checks[cid] || {};
         checks[cid][route] = !checks[cid][route];
@@ -1201,14 +1350,38 @@
       renderAll();
     }
 
-    function tierBadge(tier) {
-      const cls = tier === "T0" ? "b-t0"
-        : tier === "T0.5" ? "b-t05"
-        : tier === "T1" ? "b-t1"
-        : tier === "T1.5" ? "b-t15"
-        : tier === "T2" ? "b-t2"
-        : "b-norm";
-      return `<span class="badge ${cls}">${tier}</span>`;
+    function getCharTier(c, sysId = currentSys) {
+      return (c.tiers && c.tiers[sysId]) || c.tier || "—";
+    }
+
+    function getCharLevel(c, sysId = currentSys) {
+      return (c.tierLevels && c.tierLevels[sysId] !== undefined) ? c.tierLevels[sysId] : 5;
+    }
+
+    function tierBadge(c, sysId = currentSys, showScore = true) {
+      const val = getCharTier(c, sysId);
+      const lv = getCharLevel(c, sysId);
+      const scoreTxt = (showScore && sysId === "consensus" && c.consensusScore != null) ? ` · ${c.consensusScore}` : "";
+      return `<span class="badge b-lv${lv}" title="当前评测体系：${(SYSTEMS.find(s => s.id === sysId) || {}).name || sysId}">${val}${scoreTxt}</span>`;
+    }
+
+    function syncTierFilterOptions() {
+      const sel = document.getElementById("matrixTier");
+      const prev = sel.value;
+      const seen = [];
+      const orderMap = {};
+      PART1_CHARS.forEach(c => {
+        const t = getCharTier(c, currentSys);
+        const lv = getCharLevel(c, currentSys);
+        if (t && !seen.includes(t)) {
+          seen.push(t);
+          orderMap[t] = lv;
+        }
+      });
+      seen.sort((a, b) => (orderMap[a] - orderMap[b]) || a.localeCompare(b));
+      sel.innerHTML = `<option value="all">全部强度 (${(SYSTEMS.find(s => s.id === currentSys) || {}).short || ""})</option>` +
+        seen.map(t => `<option value="${t}">${t}</option>`).join("");
+      sel.value = seen.includes(prev) ? prev : "all";
     }
 
     function pillLines(c, r) {
@@ -1260,6 +1433,7 @@
 
     function renderStats() {
       const p1Collected = PART1_CHARS.filter(isAnyCollected).length;
+      const autoUnique = PART1_CHARS.filter(c => ROUTES.some(r => isAutoJoined(c, r))).length;
       const allCollected = DATA.filter(isAnyCollected).length;
       const p1Pct = Math.round((p1Collected / PART1_CHARS.length) * 100);
 
@@ -1267,20 +1441,21 @@
         <div class="stat-card">
           <div class="stat-label"><span>第1部四线全收集进度</span><span>${p1Pct}%</span></div>
           <div class="stat-val">${p1Collected} / ${PART1_CHARS.length}</div>
-          <div class="stat-sub">含全部 67 人总收集：${allCollected} / ${DATA.length}</div>
+          <div class="stat-sub">含 ${autoUnique} 人剧情必有 · 全67人：${allCollected}/${DATA.length}</div>
           <div class="progress-bar"><div class="progress-fill" style="width:${p1Pct}%"></div></div>
         </div>
       `;
 
       ROUTES.forEach(r => {
         const recTotal = DATA.filter(c => c.recRoutes.includes(r)).length;
+        const autoCnt = PART1_CHARS.filter(c => isAutoJoined(c, r)).length;
         const checkedCnt = PART1_CHARS.filter(c => isChecked(c.id, r)).length;
         const pct = recTotal ? Math.min(100, Math.round((checkedCnt / recTotal) * 100)) : 0;
         const meta = ROUTE_META[r];
         html += `
           <div class="stat-card">
             <div class="stat-label"><span>${r}篇（${meta.clan}）</span><span>目标 ${recTotal}人</span></div>
-            <div class="stat-val">${checkedCnt} <span style="font-size:13px;font-weight:500;color:#cfc4b0;">已勾选</span></div>
+            <div class="stat-val">${checkedCnt} <span style="font-size:12.5px;font-weight:500;color:#cfc4b0;">(含${autoCnt}必有)</span></div>
             <div class="stat-sub">预计金币：${meta.goldEst}</div>
             <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
           </div>
@@ -1288,6 +1463,9 @@
       });
 
       document.getElementById("statsDashboard").innerHTML = html;
+      const sysObj = SYSTEMS.find(s => s.id === currentSys);
+      const banner = document.getElementById("curSysBanner");
+      if (banner && sysObj) banner.textContent = `${sysObj.name} — ${sysObj.desc}`;
     }
 
     function charCardHtml(c, highlightRoute = null) {
@@ -1296,17 +1474,24 @@
         const info = c.routes[r];
         const isRec = c.recRoutes.includes(r);
         const isNo = info.type === "no";
+        const isAuto = isAutoJoined(c, r);
         const chk = isChecked(c.id, r);
         const cls = [
           "r-pill",
           isRec ? ROUTE_META[r].colorClass : "",
           isNo ? "is-no" : "",
+          isAuto ? "auto-locked" : "",
           chk ? "checked" : ""
         ].join(" ");
         const mark = isRec ? "★ " : "";
         const pl = pillLines(c, r);
+        const tipText = isAuto
+          ? `【${r}篇】剧情自动加入（默认必有，无需手动勾选）`
+          : isNo
+            ? `【${r}篇】不可招募`
+            : `点击切换【${r}篇】已招募状态（${pl.req} · ${pl.tag}）`;
         return `
-          <div class="${cls}" onclick="toggleCheck('${c.id}','${r}',event)" title="点击切换【${r}篇】已招募状态（${pl.req} · ${pl.tag}）">
+          <div class="${cls}" onclick="toggleCheck('${c.id}','${r}',event)" title="${tipText}">
             <span class="r-name">${mark}${r}</span>
             <span class="r-req">${pl.req}</span>
             <span class="r-tag">${pl.tag}</span>
@@ -1326,7 +1511,7 @@
             <div class="card-meta">
               <div class="name-row">
                 <span class="char-name">${c.name}</span>
-                ${tierBadge(c.tier)}
+                ${tierBadge(c)}
                 <span class="badge b-cost">${c.costType}</span>
                 ${collected ? '<span class="badge b-ok">✓ 已收</span>' : ''}
               </div>
@@ -1345,12 +1530,12 @@
         {
           key: "free4",
           title: "第一层：四线无脑白嫖（零资源 / 10G砍价 / 纯问答 / 外传直招）",
-          desc: "共 11 人｜支援刷满后只要名声达标直接点，四线全收稳赚不赔（含 T0 古扎岚、T0 索绯雅、T0.5 卡塔妮雅、T1 亚历珊德拉！）"
+          desc: "共 11 人｜支援刷满后只要名声达标直接点，四线全收稳赚不赔（含古扎岚、索绯雅、卡塔妮雅、亚历珊德拉等！）"
         },
         {
           key: "multi",
-          title: "第二层：值得多线投资的 T0～T1.5 强力核心",
-          desc: "共 5 人｜少量资源或顺手委托，但强度顶尖且极适合多线推图与第 3 部因果融合（避开高价/高名声坑线）"
+          title: "第二层：值得多线投资的强力付费/素材/委托核心",
+          desc: "共 5 人｜少量资源或顺手委托，但多榜表现优秀且适合多线推图与因果融合（避开高价/高名声坑线）"
         },
         {
           key: "single",
@@ -1471,7 +1656,7 @@
                     <td>
                       <div class="td-char" onclick="openModal('${c.id}')">
                         <img class="avatar-sm" src="${c.img}" alt="${c.name}" loading="lazy" />
-                        <div><strong>${c.name}</strong><br/>${tierBadge(c.tier)}</div>
+                        <div><strong>${c.name}</strong><br/>${tierBadge(c)}</div>
                       </div>
                     </td>
                     <td>
@@ -1504,7 +1689,7 @@
 
       const list = PART1_CHARS.filter(c => {
         if (cat !== "all" && c.cat !== cat) return false;
-        if (tier !== "all" && c.tier !== tier) return false;
+        if (tier !== "all" && getCharTier(c, currentSys) !== tier) return false;
         if (onlyUn && isAnyCollected(c)) return false;
         if (q) {
           const blob = [
@@ -1537,6 +1722,7 @@
             return `<td><div class="cell-route cell-no">不可招募</div></td>`;
           }
           const condLines = (info.cond || []).filter(t => !t.startsWith("网友反馈")).slice(0, 2);
+          const isAuto = isAutoJoined(c, r);
           return `
             <td>
               <div class="cell-route ${isRec ? "cell-rec" : ""}">
@@ -1547,10 +1733,12 @@
                 </div>
                 ${condLines.map(cl => `<div class="cell-cond">${cl}</div>`).join("")}
                 ${info.hard ? `<div class="cell-hard">⚠ 避坑：${info.hard.slice(0, 48)}...</div>` : ""}
-                <label class="mini-chk" onclick="event.stopPropagation()">
-                  <input type="checkbox" ${chk ? "checked" : ""} onchange="toggleCheck('${c.id}','${r}')" />
-                  ${chk ? "已招募" : "勾选"}
-                </label>
+                ${isAuto
+                  ? `<div style="margin-top:5px;"><span class="lock-badge">🔒 剧情必有</span></div>`
+                  : `<label class="mini-chk" onclick="event.stopPropagation()">
+                      <input type="checkbox" ${chk ? "checked" : ""} onchange="toggleCheck('${c.id}','${r}')" />
+                      ${chk ? "已招募" : "勾选"}
+                    </label>`}
               </div>
             </td>
           `;
@@ -1563,7 +1751,7 @@
                 <img class="avatar-sm" src="${c.img}" alt="${c.name}" loading="lazy" />
                 <div>
                   <div style="font-weight:800;font-size:14px;">${c.name}</div>
-                  <div style="margin-top:2px;">${tierBadge(c.tier)}</div>
+                  <div style="margin-top:2px;">${tierBadge(c)}</div>
                 </div>
               </div>
             </td>
@@ -1589,7 +1777,7 @@
               <div class="card-meta">
                 <div class="name-row">
                   <span class="char-name">${c.name}</span>
-                  ${tierBadge(c.tier)}
+                  ${tierBadge(c)}
                   <span class="badge b-cost">${c.costType}</span>
                 </div>
                 <div class="sub-info">${c.primary}${ps ? " · " + ps : ""}</div>
@@ -1682,6 +1870,7 @@
             ${ROUTES.map(r => {
               const info = c.routes[r];
               const isRec = c.recRoutes.includes(r);
+              const isAuto = isAutoJoined(c, r);
               const chk = isChecked(c.id, r);
               return `
                 <tr style="${isRec ? "background:var(--gold-soft);" : ""}">
@@ -1692,7 +1881,9 @@
                     ${info.hard ? `<div class="cell-hard">⚠ ${info.hard}</div>` : ""}
                   </td>
                   <td>
-                    ${info.type === "no" ? "—" : `
+                    ${info.type === "no" ? "—" : isAuto
+                      ? `<span class="lock-badge">🔒 剧情必有</span>`
+                      : `
                       <label class="mini-chk">
                         <input type="checkbox" ${chk ? "checked" : ""} onchange="toggleCheck('${c.id}','${r}');openModal('${c.id}')" />
                         ${chk ? "已招" : "未招"}
@@ -1724,6 +1915,19 @@
         }).join("")}
       ` : "";
 
+      const multiTierHtml = `
+        <h4 style="margin:14px 0 6px;">🏆 各大权威评测体系强度横评${c.consensusScore != null ? `（多源综合分 ${c.consensusScore}）` : ""}</h4>
+        <div class="tier-compare-grid">
+          ${SYSTEMS.map(s => `
+            <div class="tc-item ${s.id === currentSys ? "active-sys" : ""}">
+              <span style="font-weight:700;color:var(--text-muted);">${s.short}</span>
+              ${tierBadge(c, s.id, false)}
+            </div>
+          `).join("")}
+        </div>
+        ${c.annaNote ? `<div class="card-reason" style="margin-bottom:10px;"><strong>📝 多源实评摘要（安娜手帖）：</strong>${c.annaNote}</div>` : ""}
+      `;
+
       document.getElementById("charModalBody").innerHTML = `
         <button class="modal-close" onclick="closeModal()">×</button>
         <div class="modal-header">
@@ -1731,7 +1935,7 @@
           <div>
             <div class="name-row">
               <span style="font-size:22px;font-weight:800;">${c.name}</span>
-              ${tierBadge(c.tier)}
+              ${tierBadge(c)}
               <span class="badge b-cost">${c.costType}</span>
             </div>
             <div class="sub-info" style="margin-top:5px;min-height:0;display:block;-webkit-line-clamp:unset;overflow:visible;">
@@ -1742,7 +1946,8 @@
             </div>
           </div>
         </div>
-        <div class="callout" style="margin-bottom:10px;"><strong>规划建议：</strong>${c.reason}</div>
+        <div class="callout" style="margin-bottom:10px;"><strong>招募规划建议：</strong>${c.reason}</div>
+        ${multiTierHtml}
         ${itemDetailHtml}
         ${ps}
         ${growthHtml}
@@ -1815,7 +2020,32 @@
       document.getElementById("btnTheme").textContent = cur === "dark" ? "☀️ 切换羊皮纸" : "🌙 切换夜览";
     });
 
+    // Collapsible banners state persistence
+    const COLLAPSE_KEY = "fe_fw_collapse_v1";
+    let collapseState = {};
+    try { collapseState = JSON.parse(localStorage.getItem(COLLAPSE_KEY) || "{}"); } catch (e) { collapseState = {}; }
+    document.querySelectorAll("details[data-collapse-id]").forEach(el => {
+      const id = el.dataset.collapseId;
+      if (id in collapseState) el.open = Boolean(collapseState[id]);
+      el.addEventListener("toggle", () => {
+        collapseState[id] = el.open;
+        localStorage.setItem(COLLAPSE_KEY, JSON.stringify(collapseState));
+      });
+    });
+
+    // Tier system selector init
+    const sysSel = document.getElementById("tierSystemSelect");
+    sysSel.innerHTML = SYSTEMS.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+    sysSel.value = currentSys;
+    sysSel.addEventListener("change", () => {
+      currentSys = sysSel.value;
+      localStorage.setItem(SYS_KEY, currentSys);
+      syncTierFilterOptions();
+      renderAll();
+    });
+
     function renderAll() {
+      syncTierFilterOptions();
       renderStats();
       renderPlan();
       renderRouteTab();
