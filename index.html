@@ -404,11 +404,10 @@
       flex-direction: column;
       height: 100%;
       gap: 10px;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      transition: border-color 0.14s ease;
       position: relative;
     }
     .char-card:hover {
-      transform: translateY(-2px);
       border-color: var(--gold);
     }
     .char-card.all-done {
@@ -676,9 +675,9 @@
       color: var(--text);
       cursor: pointer;
       text-align: left;
-      transition: all 0.15s;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-    .route-btn:hover { transform: translateY(-1px); }
+    .route-btn:hover { border-color: var(--gold); }
     .route-btn.active[data-r="凯伊"] { border-color: var(--cai); background: var(--cai-bg); }
     .route-btn.active[data-r="迪托利希"] { border-color: var(--dietrich); background: var(--dietrich-bg); }
     .route-btn.active[data-r="赛奥朵拉"] { border-color: var(--theodora); background: var(--theodora-bg); }
@@ -1430,7 +1429,7 @@
       if (info.type === "story") return { req: "剧情免费", tag: "零消耗" };
       if (info.type === "no") return { req: "不可招募", tag: "—" };
       if (info.type === "hidden2") return { req: "第2部隐藏", tag: "亡妹支线" };
-      const req = `名${info.rep} · 支${info.sup}`;
+      const req = `名${info.rep} · ♥${info.sup}`;
       const joined = (info.cond || []).join(" ");
       let tag = "零消耗";
       const mGold = joined.match(/(\d+G)/);
