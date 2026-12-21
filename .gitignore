@@ -1,2 +1,7 @@
 .DS_Store
 Thumbs.db
+AGENTS.md
+AGENTS.local.md
+.env
+.env.*
+
